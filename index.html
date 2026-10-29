@@ -186,7 +186,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--muted);font-size:.85rem}
 td.neg{color:var(--alert)} td.pos{color:var(--ok)}
 .report-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
-.report-head h2{margin:0}
+.report-head h2{margin:0}.report-head .btn{font-size:.9rem;padding:8px 12px;white-space:nowrap}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 18px;margin-bottom:20px}
 .meta div span{display:block;color:var(--muted);font-size:.85rem}
 .meta div b{font-weight:600}
@@ -206,6 +206,60 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
   .toast{display:none!important}
   .tk th,.tk td{font-size:11pt}.tbl{overflow:visible}}
 #tkCab{display:none;margin-bottom:12px}
+/* ===== layout v2 ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.card-t{font:600 1.35rem/1.2 var(--cond);margin:0}
+.card .sub{margin-bottom:8px}
+.chart-svg{width:100%;height:auto;display:block;margin-top:4px}
+.card .legend{padding:2px 0 4px}
+.card .silo{border:0;padding:0;margin:6px 0 12px;background:none}
+.card .ajuste{margin:0}
+.card .cn h3{font:600 1.1rem var(--cond)}
+.hoje-top .verdict{font-size:clamp(1.6rem,5.6vw,2.3rem)}
+.hoje-top .sub{margin-bottom:12px}
+.kpis-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.kpis-top .kpi{padding:10px;min-width:0}.kpis-top .kpi b{font-size:1.3rem;white-space:nowrap}.kpis-top .kpi b i{font-style:normal;font-size:.68em;font-weight:500;color:var(--muted)}.kpis-top .kpi span{font-size:.74rem}.kpis-top .kpi small{font-size:.72rem}
+@media (min-width:600px){.kpis-top{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.aval-card{padding:0}
+.aval-card .aval{border:0;margin:0;padding:0 16px 14px;background:none}
+.aval-card .aval .aval-top{display:none}
+.card-sum .card-t{font-size:1.2rem}.card-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;min-height:52px}
+.card-sum::-webkit-details-marker{display:none}
+.card-sum::after{content:"▾";color:var(--muted);margin-left:auto;transition:transform .15s}
+details[open]>.card-sum::after{transform:rotate(180deg)}
+.card-sum .pill{margin-left:auto}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.menu{position:relative}
+.menu>summary{list-style:none;cursor:pointer;display:inline-block}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary::after{content:" ▾"}
+.menu-list{position:absolute;z-index:6;top:calc(100% + 6px);left:0;min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:grid;padding:6px}
+.menu-list button{font:500 1rem var(--sans);text-align:left;background:none;border:0;color:var(--ink);padding:12px;border-radius:8px;min-height:44px;cursor:pointer}
+.menu-list button:hover{background:var(--corn-soft)}
+@media (max-width:420px){.menu-list{left:auto;right:0}}
+.hist-silo{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.hist-silo summary{cursor:pointer;font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+.subnav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 18px}
+.subnav button{flex:1;font:600 .92rem var(--sans);border:0;background:none;color:var(--muted);padding:10px 6px;border-radius:9px;min-height:44px;cursor:pointer}
+.subnav button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.arqbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--corn-soft);border:2px solid var(--corn);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.arqbar b{display:block;font:600 1.15rem var(--cond)}.arqbar span{display:block;color:var(--muted);font-size:.85rem}
+.arqbar .btn{padding:10px 14px;font-size:.95rem}
+body.arq nav{border-bottom-color:var(--corn)}
+.lote-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.lote-card h3{margin:0;font:600 1.25rem var(--cond)}
+.lote-card p{margin:2px 0 10px;color:var(--muted);font-size:.88rem}
+.lote-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.lote-gs button{font:600 1rem var(--sans);border:1px solid var(--zinc);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 8px;min-height:56px;cursor:pointer;text-align:left}
+.lote-gs button small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+.fim-card{border:2px solid var(--corn)}
+.fim-card .cfg-actions{margin-top:10px}
+.cmp{font-size:.88rem;min-width:0}.cmp th,.cmp td{padding:8px 5px}.cmp td:first-child{white-space:normal}
+.cmp tr.dif td{background:color-mix(in srgb,var(--alert) 9%,transparent)}
+.cmp .dica{display:block;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.35;margin-top:2px}
+.ok-txt{color:var(--ok);font-weight:600}.al-txt{color:var(--alert);font-weight:600}
+body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,body.arq #encOpen,body.arq #encForm,body.arq .backup,body.arq #abateForm,body.arq #histFin,body.arq h2:has(+ #histFin){display:none!important}
 .splash-img{width:min(100vw,56.25vh)!important;height:auto;max-height:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important}
 .splash{background:linear-gradient(180deg,#0c57bd 0 50%,#5f8611 50% 100%)!important}
 .splash-msg{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.7);font-weight:600}
@@ -246,32 +300,38 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
   </nav>
   <div class="adminbar" id="adminBar" hidden style="display:none!important"><label for="clienteSel">Cliente</label><select class="gsel" id="clienteSel" style="max-width:70vw"></select></div>
   <div id="licenca"></div>
+  <div class="arqbar" id="arqBar" hidden><div><b id="arqTit"></b><span id="arqSub"></span></div><button class="btn" type="button" id="arqSair">Voltar ao lote atual</button></div>
 
   <section id="tab-hoje">
-    <p class="verdict" id="verdict"></p>
-    <p class="sub" id="verdict-sub"></p>
-    <div class="aval" id="avaliacao"></div>
-    <div class="chart">
+    <div class="hoje-top">
+      <p class="verdict" id="verdict"></p>
+      <p class="sub" id="verdict-sub"></p>
+    </div>
+    <div class="kpis kpis-top" id="stats"></div>
+    <div id="fimLote"></div>
+    <details class="card aval-card" id="avalCard"><summary class="card-sum"><span class="card-t">Avaliação do lote</span><span id="avalPill"></span></summary><div class="aval" id="avaliacao"></div></details>
+
+    <div class="card">
+      <div class="card-h"><h2 class="card-t">Peso</h2></div>
       <div class="legend"><span><i style="background:var(--corn)"></i>Peso real</span><span><i style="background:var(--zinc)"></i>Padrão da linhagem</span></div>
-      <svg id="weightChart" viewBox="0 0 600 280" role="img" aria-label="Peso real comparado ao padrão da linhagem"></svg>
+      <svg id="weightChart" class="chart-svg" viewBox="0 0 600 280" role="img" aria-label="Peso real comparado ao padrão da linhagem"></svg>
+      <div id="pesoEst"></div>
     </div>
-    <div id="pesoEst"></div>
-    <h2>Consumo de ração por dia</h2>
-    <p class="sub" id="consumoResumo"></p>
-    <div class="chart">
-      <div class="legend"><span><i style="background:var(--corn)"></i>Consumo real</span><span><i style="background:var(--zinc)"></i>Previsto (linhagem × aves vivas)</span></div>
-      <svg id="consumoChart" viewBox="0 0 600 270" role="img" aria-label="Consumo real de ração por dia comparado ao previsto pela linhagem"></svg>
-    </div>
-    <div id="consumoNum"></div>
-    <h2>Consumo de água por dia</h2>
-    <p class="sub" id="aguaResumo"></p>
-    <div class="chart">
-      <div class="legend"><span><i style="background:#2B8BD0"></i>Consumo real</span><span><i style="background:var(--zinc)"></i>Esperado (ração prevista × relação água)</span></div>
-      <svg id="aguaChart" viewBox="0 0 600 270" role="img" aria-label="Consumo real de água por dia comparado ao esperado"></svg>
-    </div>
-    <div class="silo" id="siloPanel"></div>
-    <div class="ajuste" id="ajusteBox">
-      <div class="cfg-actions"><button class="btn" type="button" id="ajAbrir">Ajustar estoque do silo</button><button class="btn ghost" type="button" id="ctAbrir">Calcular ração até o corte</button><button class="btn ghost" type="button" id="rcAbrir">Registrar corte da ração</button><button class="btn ghost" type="button" id="tfAbrir">Transferir ração</button></div>
+
+    <div class="card">
+      <div class="card-h"><h2 class="card-t">Silo</h2></div>
+      <div class="silo" id="siloPanel"></div>
+      <div class="ajuste" id="ajusteBox">
+        <div class="acoes">
+          <button class="btn" type="button" id="ajAbrir">Ajustar estoque</button>
+          <details class="menu" id="siloMenu"><summary class="btn ghost">Mais ações</summary>
+            <div class="menu-list">
+              <button type="button" id="ctAbrir">Calcular ração até o corte</button>
+              <button type="button" id="rcAbrir">Registrar corte da ração</button>
+              <button type="button" id="tfAbrir">Transferir ração para outro galpão</button>
+            </div>
+          </details>
+        </div>
       <form id="ajForm" hidden>
         <p class="sub" style="margin:0">Informe quanto de ração tem no silo. O app calcula o consumo real desde o último ajuste e atualiza o consumo diário e o gráfico.</p>
         <div class="two">
@@ -307,21 +367,40 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
         <label>Hora<input id="tfHora" type="time" required value="08:00"></label>
         <div class="cfg-actions"><button class="btn" type="submit">Salvar transferência</button><button class="btn ghost" type="button" id="tfCancel">Cancelar</button></div>
       </form>
-      <div id="tfLista"></div>
-      <div id="rcLista"></div>
-      <div id="ajLista"></div>
+        <details class="hist-silo" id="histSilo"><summary>Histórico do silo: ajustes, cortes e transferências</summary>
+          <div id="tfLista"></div>
+          <div id="ajLista"></div>
+        </details>
+        <div id="rcLista"></div>
+      </div>
     </div>
-    <div class="grid" id="stats"></div>
-    <h2>Mortalidade e eliminação por dia</h2>
-    <p class="sub" id="mortResumo"></p>
-    <div class="chart">
+
+    <div class="card">
+      <div class="card-h"><h2 class="card-t">Consumo de ração</h2></div>
+      <p class="sub" id="consumoResumo"></p>
+      <div class="legend"><span><i style="background:var(--corn)"></i>Consumo real</span><span><i style="background:var(--zinc)"></i>Previsto (linhagem × aves vivas)</span></div>
+      <svg id="consumoChart" class="chart-svg" viewBox="0 0 600 270" role="img" aria-label="Consumo real de ração por dia comparado ao previsto pela linhagem"></svg>
+      <div id="consumoNum"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2 class="card-t">Água</h2></div>
+      <p class="sub" id="aguaResumo"></p>
+      <div class="legend"><span><i style="background:#2B8BD0"></i>Consumo real</span><span><i style="background:var(--zinc)"></i>Esperado (ração prevista × relação água)</span></div>
+      <svg id="aguaChart" class="chart-svg" viewBox="0 0 600 270" role="img" aria-label="Consumo real de água por dia comparado ao esperado"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2 class="card-t">Mortalidade e eliminação</h2></div>
+      <p class="sub" id="mortResumo"></p>
       <div class="legend"><span><i style="background:var(--corn)"></i>Mortalidade</span><span><i style="background:var(--alert)"></i>Eliminação</span></div>
-      <svg id="mortChart" viewBox="0 0 600 190" role="img" aria-label="Mortalidade e eliminação por dia"></svg>
+      <svg id="mortChart" class="chart-svg" viewBox="0 0 600 190" role="img" aria-label="Mortalidade e eliminação por dia"></svg>
     </div>
   </section>
 
   <section id="tab-lancar" hidden>
     <h2 id="lancarTitle" style="margin-top:0"></h2>
+    <p class="sub" id="lancarFim" hidden></p>
     <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button class="sbtn" type="button" id="editCancel">Cancelar edição</button></div>
     <form id="form">
       <div class="two"><label>Aves mortas hoje<input id="fMort" type="number" inputmode="numeric" min="0" required></label><label>Aves eliminadas hoje<input id="fElim" type="number" inputmode="numeric" min="0" value="0"></label></div>
@@ -443,7 +522,7 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
       <button class="btn ghost" type="button" id="exportBtn" hidden>Salvar cópia dos dados</button>
       <label class="btn ghost file-btn">Restaurar uma cópia<input type="file" id="importInput" accept=".json,application/json"></label>
     </div>
-    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 23/10/2026 00h10</p>
+    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 29/10/2026 (nova organização)</p>
     <p class="sub" id="acessoInfo" style="margin-top:18px"></p>
     <div id="adminPanel" hidden>
       <h2>Usuários do app</h2>
@@ -466,6 +545,8 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
   </section>
 
   <section id="tab-relatorio" hidden>
+    <div class="subnav no-print" role="tablist" id="relNav"><button type="button" data-rel="galpao" aria-selected="true">Galpão</button><button type="button" data-rel="fazenda" aria-selected="false">Fazenda</button><button type="button" data-rel="lotes" aria-selected="false">Lotes anteriores</button></div>
+    <div id="relGalpao">
     <div class="report-head">
       <div><h2>Relatório de desempenho</h2><div class="sub" id="repSub" style="margin:0"></div></div>
       <button class="btn ghost no-print" id="printBtn">Gerar PDF do relatório</button>
@@ -488,14 +569,15 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
       <div class="cfg-actions"><button class="btn" type="submit">Salvar data do abate</button><button class="btn ghost" type="button" id="abLimpar">Voltar ao padrão (42 dias)</button></div>
     </form>
     <p class="sub" id="abInfo"></p>
-    <h3>Peso de saída informado pela integradora</h3>
-    <div class="pi-box" id="piBox"></div>
     <div class="tbl"><table id="projTable"></table></div>
     <div id="repNotes"></div>
     <h3>Conclusão</h3>
     <p id="repConc"></p>
-    <h3>Lotes anteriores deste galpão</h3>
-    <div id="histTec"></div>
+    <h3 id="fechTit">Fechamento da integradora</h3>
+    <div class="pi-box" id="piBox"></div>
+    <div id="histTec" hidden></div>
+    </div>
+    <div id="relFazenda" hidden>
     <div id="zooSec">
       <div id="zooCab" style="display:none"></div>
       <h2>Resumo zootécnico da fazenda</h2>
@@ -516,6 +598,12 @@ td.neg{color:var(--alert)} td.pos{color:var(--ok)}
       <p class="sub" style="margin-top:-4px">Todas as cargas recebidas nos lotes atuais de todos os galpões.</p>
       <div class="cfg-actions no-print" style="margin-bottom:14px"><button class="btn ghost" type="button" id="tkPrint">Gerar PDF só dos tickets</button><button class="btn ghost" type="button" id="tkCsv">Baixar planilha</button></div>
       <div id="ticketsRel"></div>
+    </div>
+    </div>
+    <div id="relLotes" hidden>
+      <h2 style="margin-top:4px">Lotes anteriores</h2>
+      <p class="sub" style="margin-top:-4px">Toque no galpão para abrir o app inteiro naquele lote: dia a dia, pesos, tickets, silo, relatórios e fechamento. Tudo pode ser corrigido lá.</p>
+      <div id="lotesLista"></div>
     </div>
     <p class="foot">AgroZeca, acompanhamento de lotes de frango de corte. Projeções baseadas no ritmo real do lote e na curva padrão da linhagem; servem de apoio e não substituem a avaliação técnica no galpão.</p>
   </section>
@@ -580,7 +668,8 @@ const GALPOES=[{L,S,SILO,hist:[]}];let cur=0,cfgIdx=0;
 function useGalpao(i){cur=i;({L,S,SILO}=GALPOES[i]);padrao=PADROES[L.linhagem]}
 let voando=0;const enviados=[];
 let FB=null,alvoUid=null,loaded=false,lastJs="",saveTimer=null,pend=null,saveChain=Promise.resolve(),souAdmin=false;
-const snapshot=()=>JSON.stringify({G,cur,gastoId,galpoes:GALPOES.map(g=>({L:{...g.L,alojamento:isoD(g.L.alojamento)},S:g.S,SILO:g.SILO,hist:g.hist||[]}))});
+let ARQ=null;
+const snapshot=()=>{if(ARQ)sincronizaArquivo();const GG=ARQ?ARQ.real:GALPOES;return JSON.stringify({G,cur:ARQ?ARQ.curReal:cur,gastoId,galpoes:GG.map(g=>({L:{...g.L,alojamento:isoD(g.L.alojamento)},S:g.S,SILO:g.SILO,hist:g.hist||[],camas:g.camas||[]}))})};
 function save(){
   if(!loaded||!alvoUid)return;
   const js=snapshot();if(js===lastJs)return;lastJs=js;
@@ -686,7 +775,7 @@ function estoqueAgoraDe(g){
   for(let i=dRef;i<n;i++)kg+=+dias[i].carga||0;
   transfDe(S2).forEach(x=>{if(x.ts>t0)kg+=+x.kg||0});
   const vivDia=d=>{let p=0;for(let i=0;i<Math.min(d-1,n);i++)p+=(dias[i].mort||0)+(dias[i].elim||0);return Math.max(1,(L2.alojadas||1)-p)};
-  const agora=Date.now(),r=S2.ritmo||1;let t=Math.max(t0,A),guarda=0;
+  const agora=L2.saida&&L2.saida.data?Math.min(Date.now(),saidaTs(L2)):Date.now(),r=S2.ritmo||1;let t=Math.max(t0,A),guarda=0;
   while(t<agora&&guarda++<120){
     const d=Math.floor((t-A)/DIA)+1,fimDia=A+d*DIA,ate=Math.min(fimDia,agora),f=(ate-t)/DIA;
     kg-=consumoAveLin(L2.linhagem,d)*vivDia(d)/1000*r*Math.max(0,f-jejumMs(S2,t,ate)/DIA);t=ate;
@@ -694,12 +783,15 @@ function estoqueAgoraDe(g){
   return {kg,horas:Math.max(0,(agora-t0)/3600000),desde:t0,aj};
 }
 function estoqueAgora(){return estoqueAgoraDe(GALPOES[cur])}
-function idadeHoje(Lx){const h=new Date();h.setHours(0,0,0,0);const a=new Date(Lx.alojamento);a.setHours(0,0,0,0);return Math.round((h-a)/864e5)}
+function idadeSaida(Lx){if(!Lx||!Lx.saida||!Lx.saida.data)return null;const a=new Date(Lx.alojamento);a.setHours(0,0,0,0);return Math.round((new Date(Lx.saida.data+"T00:00:00")-a)/864e5)}
+const saidaTs=Lx=>new Date(Lx.saida.data+"T00:00:00").getTime();
+function idadeHoje(Lx){const h=new Date();h.setHours(0,0,0,0);const a=new Date(Lx.alojamento);a.setHours(0,0,0,0);const n=Math.round((h-a)/864e5),sd=idadeSaida(Lx);return sd!=null?Math.min(n,sd):n}
 function restore(o){
   if(!o||!Array.isArray(o.galpoes)||!o.galpoes.length)throw new Error("arquivo inválido");
   G.granja=o.G?.granja||"";gastoId=o.gastoId||100;
+  if(ARQ){ARQ=null;document.body.classList.remove("arq")}
   GALPOES.length=0;
-  o.galpoes.forEach(g=>GALPOES.push({L:{...g.L,alojamento:parseD(g.L.alojamento)},S:g.S,SILO:g.SILO,hist:g.hist||[]}));
+  o.galpoes.forEach(g=>GALPOES.push({L:{...g.L,alojamento:parseD(g.L.alojamento)},S:g.S,SILO:g.SILO,hist:g.hist||[],camas:Array.isArray(g.camas)?g.camas:[]}));
   GALPOES.forEach(g=>migraS(g.S));
   useGalpao(Math.min(o.cur||0,GALPOES.length-1));
 }
@@ -748,7 +840,7 @@ const gmd=d=>d?(S.pesos[d]-S.pesos[0])/d:0;
 const consumoMedio=()=>{const c=S.consumos.slice(-7);return c.length?c.reduce((a,b)=>a+b,0)/c.length:0};
 
 const padraoExt=d=>{const ks=Object.keys(padrao).map(Number).sort((a,b)=>a-b),u=ks[ks.length-1],pu=ks[ks.length-2];if(d<=u)return padraoAt(d);const sl=(padrao[u]-padrao[pu])/(u-pu);return padrao[u]+sl*0.92*(d-u)};
-function idadeAbate(){if(L.abatePrev){const a=new Date(L.alojamento);a.setHours(0,0,0,0);const b=new Date(L.abatePrev+"T00:00:00");const n=Math.round((b-a)/864e5);if(n>=S.idade&&n>0&&n<=70)return n}return Math.max(42,S.idade)}
+function idadeAbate(){{const sd=idadeSaida(L);if(sd!=null)return Math.max(sd,1)}if(L.abatePrev){const a=new Date(L.alojamento);a.setHours(0,0,0,0);const b=new Date(L.abatePrev+"T00:00:00");const n=Math.round((b-a)/864e5);if(n>=S.idade&&n>0&&n<=70)return n}return Math.max(42,S.idade)}
 function projection(){
   const d=ultimaPesagem(),p=S.pesos[d],A=idadeAbate();
   const pesoA=p*padraoExt(A)/padraoAt(d);
@@ -832,7 +924,7 @@ function avaliarLote(){
 }
 function renderAvaliacao(){
   const {it,bons,poucos}=avaliarLote(),box=$("avaliacao");
-  if(poucos){box.innerHTML=`<div class="aval-top"><h2>Avaliação do lote</h2></div><p class="sub" style="margin:0">A avaliação aparece a partir do terceiro dia lançado.</p>`;return}
+  if(poucos){box.innerHTML=`<div class="aval-top"><h2>Avaliação do lote</h2></div><p class="sub" style="margin:0">A avaliação aparece a partir do terceiro dia lançado.</p>`;$("avalPill").innerHTML='<span class="pill" style="background:var(--zinc)">Aguardando dados</span>';return}
   const prob=it.filter(x=>x.n!=="ok"),nAl=prob.filter(x=>x.n==="alerta").length;
   const pill=nAl?'<span class="pill alert">Precisa de atenção</span>':prob.length?'<span class="pill warn">Pontos a acompanhar</span>':'<span class="pill ok">Tudo certo</span>';
   const ord={alerta:0,atencao:1,ok:2};
@@ -843,25 +935,27 @@ function renderAvaliacao(){
   });
   if(prob.length&&bons.length)h+=`<p class="aval-ok">Dentro do esperado: ${bons.join(", ")}.</p>`;
   h+=`<p class="aval-nota">Orientações gerais de manejo. Não substituem a avaliação do técnico no galpão.</p>`;
-  box.innerHTML=h;
+  box.innerHTML=h;$("avalPill").innerHTML=pill;
 }
 function renderHoje(){
   $("farm").textContent=G.granja;
   renderAvaliacao();
   const d=ultimaPesagem(),p=S.pesos[d],pd=padraoAt(d),diff=(p/pd-1)*100;
   const txt=Math.abs(diff)<1.5?"no ritmo do padrão":(diff<0?`${nf(Math.abs(diff),1)}% abaixo do padrão`:`${nf(diff,1)}% acima do padrão`);
-  $("verdict").innerHTML=d?`Lote <span class="gap">${txt}</span> ${L.linhagem} aos ${d} dias`:`${L.galpao} alojado, aguardando a primeira pesagem`;
-  $("verdict-sub").textContent=`Peso médio de ${nf(p)} g contra ${nf(pd)} g esperados. ${(()=>{const ih=idadeHoje(L),falta=ih-S.idade;return falta>0?`Hoje o lote está com ${ih} dias. Último lançamento: dia ${S.idade} (${dateAt(S.idade)}); faltam lançar ${falta} ${falta===1?"dia":"dias"}.`:`Hoje o lote está com ${S.idade} dias (${dateAt(S.idade)}).`})()}`;
+  $("verdict").innerHTML=L.saida&&L.saida.data?`${esc(L.galpao)}: aves carregadas com <span class="gap">${idadeSaida(L)} dias</span>`:d?`Lote <span class="gap">${txt}</span> ${L.linhagem} aos ${d} dias`:`${L.galpao} alojado, aguardando a primeira pesagem`;
+  $("verdict-sub").textContent=`Peso médio de ${nf(p)} g contra ${nf(pd)} g esperados. ${(()=>{const ih=idadeHoje(L),falta=ih-S.idade;const sd=idadeSaida(L),pre=sd!=null?`O lote parou aos ${sd} dias (saída em ${fmtData(L.saida.data)}). `:"";return falta>0?`${pre||`Hoje o lote está com ${ih} dias. `} Último lançamento: dia ${S.idade} (${dateAt(S.idade)}); faltam lançar ${falta} ${falta===1?"dia":"dias"}.`:pre||`Hoje o lote está com ${S.idade} dias (${dateAt(S.idade)}).`})()}`;
   drawWeight();renderPesoEst();drawConsumo();renderConsumoNum();drawAgua();drawMort();drawSilo();renderAjustes();
-  const c=conv(d);
+  const c=conv(d),ih=idadeHoje(L),vv=vivas(S.idade),eA=Math.max(0,estoqueAgora().kg),fi=L.fechInteg;
+  const k=(t,b,sm)=>`<div class="kpi"><span>${t}</span><b>${String(b).replace(/ (kg|dias)$/,'<i> $1</i>')}</b><small>${sm}</small></div>`;
   $("stats").innerHTML=[
-    [nf(vivas(S.idade)),"aves vivas"],
-    [nf(vivas(S.idade)/L.alojadas*100,2)+"%","viabilidade"],
-    [c?nf(c,2):"–",`conversão aos ${d} dias`],
-    [iep(d)?nf(iep(d)):"–",`IEP aos ${d} dias`],
-    [d?nf(gmd(d),1)+" g":"–","ganho de peso por dia (média do lote)"],
-    [nf(consumoMedio()),"kg de ração por dia (média 7 dias)"]
-  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+    k("Idade",`${ih} dias`,L.saida&&L.saida.data?`saída ${fmtData(L.saida.data).slice(0,5)}`:`alojado ${L.alojamento.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}`),
+    k("Aves vivas",nf(vv),`viabilidade ${nf(vv/L.alojadas*100,2)}%`),
+    k(fi&&fi.peso?"Peso de saída":"Peso estimado",fi&&fi.peso?nf(fi.peso,3)+" kg":(S.pesos[d]?nf(pesoEstimado(ih)/1000,3)+" kg":"–"),fi&&fi.peso?"informado pela integradora":d?`pesagem ${nf(S.pesos[d])} g aos ${d}d`:"pela curva da linhagem"),
+    k("Conversão",c?nf(c,3):"–",d?`aos ${d} dias`:"após a 1ª pesagem"),
+    k("Silo",nf(Math.round(eA/10)*10)+" kg",L.saida&&L.saida.data?"no dia da saída":corteAtivo(S)?"ração cortada":"estimado agora"),
+    k("Ração por dia",nf(consumoMedio())+" kg","média de 7 dias")
+  ].join("");
+  renderFimLote();
 }
 
 function consumoSeries(){
@@ -983,8 +1077,9 @@ function drawSilo(){
   const ajs=(S.ajustes||[]).slice().sort((a,b)=>b.dia-a.dia||(b.ts||0)-(a.ts||0)),ua=ajs[0];
   const leitTxt=ua?`Último ajuste do estoque: ${nf(ua.kg)} kg em ${dateAt(ua.dia)}${ua.ts?" às "+new Date(ua.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):""}. Desde então o estoque é estimado pelo ritmo real do lote.`:"Ainda não há ajuste do estoque: o estoque é estimado pelas cargas e pelo consumo esperado da linhagem. Use o botão Ajustar estoque para conferir.";
   const cA=corteAtivo(S);
-  const st=cA?(EA.kg>=50?["warn","Sobra no silo"]:["ok","Sem sobra"]):dias<=0?["alert","Pedir hoje"]:dias<2?["warn","Pedir em breve"]:["ok","Estoque tranquilo"];
-  const quando=cA?"Ração cortada para o abate":!isFinite(dias)?"Sem consumo lançado ainda":dias<=0?"Estoque no ponto de pedido":dias<1?"Pedir ração hoje":dias<2?"Pedir ração amanhã":`Pedir ração em ${Math.floor(dias)} dias`;
+  const st=L.saida&&L.saida.data?["ok",ARQ?"Lote encerrado":"Aguardando fechamento"]:cA?(EA.kg>=50?["warn","Sobra no silo"]:["ok","Sem sobra"]):dias<=0?["alert","Pedir hoje"]:dias<2?["warn","Pedir em breve"]:["ok","Estoque tranquilo"];
+  const sdA=L.saida&&L.saida.data;
+  const quando=sdA?"Aves carregadas em "+fmtData(L.saida.data):cA?"Ração cortada para o abate":!isFinite(dias)?"Sem consumo lançado ainda":dias<=0?"Estoque no ponto de pedido":dias<1?"Pedir ração hoje":dias<2?"Pedir ração amanhã":`Pedir ração em ${Math.floor(dias)} dias`;
   const shape="M20 44 L65 14 L110 44 L110 160 L65 192 L20 160 Z";
   const svg=`<svg class="silo-svg" viewBox="0 0 130 222" role="img" aria-label="Silo com ${nf(lvl*100)}% da capacidade">
     <defs><clipPath id="siloClip"><path d="${shape}"/></clipPath></defs>
@@ -1009,13 +1104,13 @@ function drawSilo(){
     <div class="silo-top"><h3>${quando}</h3><span class="pill ${st[0]}">${st[1]}</span></div>
     ${svg}
     <div class="silo-figs">
-      ${fig(nf(EK)+" kg",`estimado agora (${hh}), de ${nf(SILO.cap)} kg`)}
-      ${cA?fig(new Date(cA.ts).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(","," às"),"corte da ração; consumo encerrado")+fig(EA.kg>=50?nf(Math.round(EA.kg/10)*10)+" kg":"0 kg","sobra no silo no momento do corte"):`${isFinite(duracao)?fig(nf(duracao,1)+" dias",`de ração; acaba por volta de ${dataEm(Math.ceil(duracao))}`):fig("–","dias de ração; lance o primeiro dia para calcular")}
+      ${fig(nf(EK)+" kg",sdA?`no dia da saída, de ${nf(SILO.cap)} kg`:`estimado agora (${hh}), de ${nf(SILO.cap)} kg`)}
+      ${sdA?fig(fmtData(L.saida.data).slice(0,5),`saída das aves, com ${idadeSaida(L)} dias`)+(cA?fig(fmtDM(cA.ts),"corte da ração"):""):cA?fig(new Date(cA.ts).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(","," às"),"corte da ração; consumo encerrado")+fig(EA.kg>=50?nf(Math.round(EA.kg/10)*10)+" kg":"0 kg","sobra no silo no momento do corte"):`${isFinite(duracao)?fig(nf(duracao,1)+" dias",`de ração; acaba por volta de ${dataEm(Math.ceil(duracao))}`):fig("–","dias de ração; lance o primeiro dia para calcular")}
       ${fig(dias<=0?"Hoje":!isFinite(dias)?"–":dataEm(Math.floor(dias)),`pedir até essa data, ao chegar em ${nf(SILO.pedido)} kg`)}
       ${fig(nf(pedir)+" kg","pedido sugerido para encher o silo")}`}
     </div>
     <div class="silo-cons">${c7.length?`<p>Consumo dos últimos 7 dias: média de ${nf(cm)} kg por dia, ${tend}</p>${bars}`:"<p>O consumo aparece aqui depois do primeiro lançamento do dia.</p>"}</div>
-    <p class="silo-foot">${(()=>{const f=idadeHoje(L)-S.idade;return f>0?`<b>Faltam lançar ${f} ${f===1?"dia":"dias"}.</b> O estoque desses dias é estimado; se chegou ração, lance as cargas para ele ficar certo. `:""})()}${leitTxt}${EA.kg<0?" Atenção: a conta ficou negativa; confira se alguma carga não foi lançada.":""}${cA?"":` O pedido sugerido deixa ${nf(SILO.margem)} kg de folga.`}</p>`;
+    <p class="silo-foot">${(()=>{const f=idadeHoje(L)-S.idade;return f>0?`<b>Faltam lançar ${f} ${f===1?"dia":"dias"}.</b> O estoque desses dias é estimado; se chegou ração, lance as cargas para ele ficar certo. `:""})()}${leitTxt}${EA.kg<0?" Atenção: a conta ficou negativa; confira se alguma carga não foi lançada.":""}${cA||sdA?"":` O pedido sugerido deixa ${nf(SILO.margem)} kg de folga.`}</p>`;
 }
 
 function zooDe(g){
@@ -1052,38 +1147,10 @@ function renderZoo(){
     ${tot?`<div class="kpis"><div class="kpi"><span>Aves na base</span><b>${nf(tot.viv)}</b><small>${ok.length} ${ok.length===1?"galpão":"galpões"}</small></div><div class="kpi"><span>Peso vivo total</span><b>${nf(Math.round(tot.sk))} kg</b><small>aves × peso de cada galpão</small></div></div>`:""}
     <p class="sub" style="font-size:.85rem">Cada galpão usa o peso informado pela integradora, quando houver; se não, a última pesagem, com a ração, as aves e a idade desse mesmo dia. A média da fazenda é ponderada pelo número de aves. Conversão = ração consumida ÷ kg de frango vivo; IEP = viabilidade × peso ÷ (idade × conversão) × 100.</p>`;
 }
-function renderPesoInteg(){
-  const box=$("piBox");if(!box)return;const pi=L.pesoInteg;if(piEdit!==false&&piEdit!==cur)piEdit=false;
-  if(piEdit!==false&&$("piForm"))return;
-  if(pi&&pi.kg>0&&piEdit===false){const z=zooDe(GALPOES[cur]);
-    box.innerHTML=`<div class="kpis"><div class="kpi"><span>Peso médio de saída</span><b>${nf(pi.kg,3)} kg</b><small>${pi.data?"abate em "+new Date(pi.data+"T00:00:00").toLocaleDateString("pt-BR")+", ":""}${z?z.idade+" dias":""}</small></div>
-      ${z&&z.ca?`<div class="kpi"><span>Conversão</span><b>${nf(z.ca,3)}</b><small>${nf(Math.round(z.rac))} kg de ração ÷ ${nf(Math.round(z.kg))} kg vivos</small></div><div class="kpi"><span>Viabilidade</span><b>${nf(z.viab,2)}%</b><small>${nf(z.viv)} aves${pi.aves?" carregadas":" vivas"}</small></div><div class="kpi"><span>GMD / IEP</span><b>${nf(z.gmd,1)} g · ${nf(z.iep)}</b><small>ganho médio diário e índice de eficiência</small></div>`:""}</div>
-      <p class="sub" style="font-size:.85rem;margin:0">Esse peso entra no resumo zootécnico da fazenda e já vem preenchido ao encerrar o lote.${MOSTRA_POR&&pi.por?` Lançado por ${esc(pi.por)}.`:""}</p>
-      <div class="cfg-actions no-print"><button class="btn ghost" type="button" id="piEditar">Editar peso</button><button class="sbtn danger" type="button" id="piDel">Remover</button></div>`}
-  else if(piEdit===false){box.innerHTML=`<p class="sub" style="margin:0">Quando a integradora mandar o peso médio do carregamento, lance aqui antes de encerrar o lote. O app calcula conversão, viabilidade, GMD e IEP com o peso real.</p><div class="cfg-actions no-print"><button class="btn" type="button" id="piEditar">Lançar peso da integradora</button></div>`}
-  else{const al=GALPOES[cur].L;box.innerHTML=`<form id="piForm" class="no-print"><div class="two"><label>Peso médio (kg)<input id="piKg" type="number" inputmode="decimal" step="0.001" min="0.3" max="6" required value="${pi&&pi.kg||""}"></label><label>Data do abate<input id="piData" type="date" value="${(pi&&pi.data)||al.abatePrev||isoD(new Date())}"></label></div>
-      <label>Aves carregadas (opcional)<small>Se deixar em branco, usa as aves vivas do lote</small><input id="piAves" type="number" inputmode="numeric" min="1" value="${pi&&pi.aves||""}"></label>
-      <div class="cfg-actions"><button class="btn" type="submit">Salvar peso</button><button class="btn ghost" type="button" id="piCancel">Cancelar</button></div></form>`;setTimeout(()=>$("piKg")&&$("piKg").focus(),0)}
-}
-let piEdit=false;
-$("piBox").addEventListener("click",e=>{
-  const id=e.target.id;
-  if(id==="piEditar"){if(bloqueado){toast(msgBloq());return}piEdit=cur;renderPesoInteg()}
-  else if(id==="piCancel"){piEdit=false;$("piBox").innerHTML="";renderPesoInteg()}
-  else if(id==="piDel"){if(bloqueado){toast(msgBloq());return}const b=e.target;if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("confirm");b.textContent="Remover"}},4000);return}
-    delete L.pesoInteg;renderAll();toast("Peso da integradora removido.")}
-});
-$("piBox").addEventListener("submit",e=>{
-  e.preventDefault();if(bloqueado){toast(msgBloq());return}
-  let kg=+String($("piKg").value).replace(",",".");if(kg>50)kg=kg/1000;
-  if(!(kg>=0.3&&kg<=6)){toast("Informe o peso médio em kg, por exemplo 3,150.");return}
-  const aves=+$("piAves").value||null;if(aves&&aves>L.alojadas){toast("As aves carregadas não podem passar das alojadas.");return}
-  L.pesoInteg={kg,data:$("piData").value||null,aves,por:quem()};piEdit=false;renderAll();toast(`Peso da integradora salvo: ${nf(kg,3)} kg.`);
-});
 /* ===== Relatório geral da fazenda (lotes encerrados) ===== */
-const RECUP_DET={"Galpão B|2026-08-31":{"ini":6680,"dias":[{"mort":98,"elim":0,"carga":0},{"mort":168,"elim":0,"carga":0,"obs":"Registro de onfalite que justifica mortalidade elevada. Usando medicação neo tc"},{"mort":192,"elim":56,"carga":0},{"mort":92,"elim":0,"carga":0},{"mort":62,"elim":0,"carga":0},{"mort":33,"elim":0,"carga":0,"obs":"Mortalidade reduzida medicamento feito 5 dias"},{"mort":27,"elim":15,"carga":9400,"ticket":"124583","fase":"Inicial"},{"mort":18,"elim":12,"carga":0},{"mort":20,"elim":8,"carga":0},{"mort":19,"elim":20,"carga":0},{"mort":10,"elim":19,"carga":8790,"ticket":"124753","fase":"Inicial"},{"mort":13,"elim":10,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":13,"elim":1,"carga":0},{"mort":12,"elim":10,"carga":15230,"ticket":"124934","fase":"Inicial"},{"mort":13,"elim":11,"carga":0},{"mort":16,"elim":0,"carga":0},{"mort":8,"elim":9,"carga":15150,"ticket":"125070"},{"mort":10,"elim":13,"carga":0},{"mort":7,"elim":0,"carga":0},{"mort":9,"elim":17,"carga":0},{"mort":10,"elim":6,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":12,"elim":4,"carga":21200,"ticket":"125318"},{"mort":9,"elim":7,"carga":4370,"ticket":"125344"},{"mort":10,"elim":8,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":10,"elim":5,"carga":16460,"ticket":"125426","fase":"Crescimento"},{"mort":12,"elim":5,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":14,"elim":5,"carga":14480,"ticket":"125540","fase":"Final"},{"mort":12,"elim":10,"carga":0},{"mort":16,"elim":0,"carga":0},{"mort":21,"elim":0,"carga":14290,"ticket":"125594","fase":"Final","obs":"Peso de 35 dias só fêmeas"},{"mort":21,"elim":0,"carga":14160,"ticket":"125646","fase":"Final"},{"mort":23,"elim":8,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":18,"elim":0,"carga":20020,"ticket":"125790","fase":"Final"},{"mort":20,"elim":0,"carga":6000,"ticket":"125847","fase":"Final"},{"mort":24,"elim":0,"carga":0},{"mort":30,"elim":5,"carga":0},{"mort":33,"elim":0,"carga":8570,"ticket":"125929","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":40,"kg":28000,"ts":1791666000000,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":15000,"ts":1791812819512,"por":"tia061196hen@gmail.com"},{"dia":44,"kg":8500,"ts":1791976671776,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão C|2026-09-03":{"ini":6680,"dias":[{"mort":109,"elim":0,"carga":0,"obs":"Mesmo lote do galpão B diagnosticado com onfalite medicando com neo tc"},{"mort":100,"elim":0,"carga":0},{"mort":112,"elim":0,"carga":0},{"mort":55,"elim":25,"carga":0},{"mort":42,"elim":0,"carga":15340,"ticket":"124613","fase":"Inicial"},{"mort":38,"elim":0,"carga":0},{"mort":29,"elim":0,"carga":0},{"mort":23,"elim":20,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":0},{"mort":38,"elim":0,"carga":0},{"mort":10,"elim":8,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":20,"elim":40,"carga":15200,"ticket":"124987","fase":"Inicial","obs":"Tivemos picos de temperatura baixa na primeira semana 27graus"},{"mort":10,"elim":32,"carga":0},{"mort":12,"elim":100,"carga":0},{"mort":15,"elim":28,"carga":0},{"mort":10,"elim":50,"carga":0},{"mort":9,"elim":40,"carga":0},{"mort":10,"elim":31,"carga":16250,"ticket":"125193","fase":"Crescimento"},{"mort":10,"elim":58,"carga":0},{"mort":11,"elim":340,"carga":0},{"mort":24,"elim":40,"carga":8200,"ticket":"125335","fase":"Crescimento"},{"mort":17,"elim":20,"carga":0},{"mort":32,"elim":0,"carga":0},{"mort":32,"elim":0,"carga":0},{"mort":20,"elim":13,"carga":14950,"ticket":"125464","fase":"Crescimento"},{"mort":17,"elim":7,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":32,"elim":0,"carga":17340,"ticket":"125604","fase":"Final"},{"mort":44,"elim":0,"carga":0},{"mort":38,"elim":0,"carga":15180,"ticket":"125666","fase":"Final"},{"mort":68,"elim":0,"carga":0},{"mort":36,"elim":0,"carga":0},{"mort":69,"elim":0,"carga":17050,"ticket":"125848","fase":"Final"},{"mort":38,"elim":10,"carga":0},{"mort":37,"elim":0,"carga":0},{"mort":80,"elim":0,"carga":8470,"ticket":"125931","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":32,"kg":17000,"ts":1791225701363,"por":"tia061196hen@gmail.com"},{"dia":38,"kg":17000,"ts":1791733847750,"por":"tia061196hen@gmail.com"},{"dia":41,"kg":8000,"ts":1791976703084,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão D|2026-08-31":{"ini":7380,"dias":[{"mort":58,"elim":128,"carga":0},{"mort":42,"elim":0,"carga":0},{"mort":18,"elim":20,"carga":0},{"mort":15,"elim":6,"carga":0},{"mort":15,"elim":5,"carga":0},{"mort":27,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":9410,"ticket":"124584","fase":"Inicial"},{"mort":20,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":10,"elim":56,"carga":8780,"ticket":"124752","fase":"Inicial"},{"mort":12,"elim":0,"carga":0},{"mort":5,"elim":0,"carga":0},{"mort":16,"elim":8,"carga":0},{"mort":6,"elim":10,"carga":0},{"mort":11,"elim":0,"carga":0},{"mort":10,"elim":15,"carga":9580,"ticket":"124965","fase":"Inicial"},{"mort":11,"elim":0,"carga":0},{"mort":7,"elim":16,"carga":0},{"mort":21,"elim":50,"carga":0},{"mort":27,"elim":0,"carga":0},{"mort":12,"elim":0,"carga":14740,"ticket":"125152","fase":"Crescimento"},{"mort":30,"elim":0,"carga":14510,"ticket":"125217","fase":"Crescimento"},{"mort":33,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":0},{"mort":8,"elim":0,"carga":0},{"mort":24,"elim":0,"carga":0},{"mort":19,"elim":0,"carga":0},{"mort":8,"elim":0,"carga":15260,"ticket":"125418","fase":"Crescimento"},{"mort":9,"elim":0,"carga":0},{"mort":23,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":14960,"ticket":"125545","fase":"Crescimento"},{"mort":21,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":10390,"ticket":"125610","fase":"Final","obs":"Esse peso de 35 dias vale ressaltar que são pesados só fêmeas"},{"mort":30,"elim":0,"carga":0},{"mort":40,"elim":0,"carga":0},{"mort":40,"elim":0,"carga":16610,"ticket":"125731","fase":"Final"},{"mort":39,"elim":0,"carga":10480,"ticket":"125851","fase":"Final"},{"mort":40,"elim":0,"carga":6240,"ticket":"125847","fase":"Final"},{"mort":26,"elim":0,"carga":0},{"mort":42,"elim":0,"carga":0},{"mort":37,"elim":0,"carga":11040,"ticket":"125930","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":28,"kg":8500,"ts":1790598316462},{"dia":30,"kg":16000,"ts":1790779664911,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":12000,"ts":1791813334498,"por":"tia061196hen@gmail.com"},{"dia":44,"kg":10000,"ts":1791976721659,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão E|2026-09-01":{"ini":7380,"dias":[{"mort":51,"elim":38,"carga":0},{"mort":33,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":26,"elim":0,"carga":0},{"mort":24,"elim":0,"carga":0},{"mort":16,"elim":20,"carga":0},{"mort":27,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":15910,"ticket":"124656","fase":"Inicial"},{"mort":9,"elim":5,"carga":0},{"mort":7,"elim":5,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":10,"elim":4,"carga":0},{"mort":15,"elim":0,"carga":0},{"mort":12,"elim":4,"carga":0},{"mort":10,"elim":8,"carga":0},{"mort":16,"elim":0,"carga":18800,"ticket":"124972","fase":"Inicial"},{"mort":10,"elim":7,"carga":0},{"mort":10,"elim":15,"carga":0},{"mort":8,"elim":13,"carga":0},{"mort":11,"elim":19,"carga":0},{"mort":6,"elim":45,"carga":15990,"ticket":"125157","fase":"Crescimento","obs":"Ótimo peso aos 21 dias mostrando boa recuperação e evolução do lote"},{"mort":3,"elim":5,"carga":0},{"mort":8,"elim":0,"carga":1000,"ticket":"125217","fase":"Crescimento"},{"mort":3,"elim":3,"carga":0},{"mort":14,"elim":70,"carga":16020,"ticket":"125343","fase":"Crescimento"},{"mort":4,"elim":0,"carga":0},{"mort":5,"elim":8,"carga":0},{"mort":6,"elim":4,"carga":17060,"ticket":"125429","fase":"Crescimento"},{"mort":3,"elim":8,"carga":0},{"mort":2,"elim":14,"carga":0},{"mort":5,"elim":6,"carga":0},{"mort":13,"elim":4,"carga":13540,"ticket":"125575","fase":"Final"},{"mort":9,"elim":3,"carga":0},{"mort":26,"elim":0,"carga":15540,"ticket":"125595","fase":"Final"},{"mort":22,"elim":5,"carga":0},{"mort":20,"elim":5,"carga":14450,"ticket":"125690","fase":"Final"},{"mort":34,"elim":3,"carga":0},{"mort":28,"elim":0,"carga":0},{"mort":15,"elim":4,"carga":16600,"ticket":"125858","fase":"Final"},{"mort":25,"elim":6,"carga":0},{"mort":34,"elim":0,"carga":14880,"ticket":"125887","fase":"Final"},{"mort":30,"elim":8,"carga":0}],"transf":[],"cortes":[],"ajustes":[{"dia":15,"kg":5000,"ts":null},{"dia":31,"kg":9000,"ts":1790963193539,"por":"tia061196hen@gmail.com"},{"dia":35,"kg":15500,"ts":1791284372860,"por":"tia061196hen@gmail.com"},{"dia":43,"kg":11000,"ts":1791976749976,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão F|2026-09-03":{"ini":6990,"dias":[{"mort":30,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":10050,"elim":0,"carga":0,"obs":"Tivemos um acidente com turbina a gás ocorrendo a uma mortalidade em massa"},{"mort":100,"elim":0,"carga":14570,"ticket":"124676","fase":"Inicial"},{"mort":19,"elim":0,"carga":0},{"mort":25,"elim":2,"carga":0},{"mort":32,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":20,"elim":3,"carga":0},{"mort":21,"elim":4,"carga":0},{"mort":23,"elim":50,"carga":0},{"mort":9,"elim":20,"carga":0},{"mort":18,"elim":20,"carga":10780,"ticket":"125028, 125027","fase":"Inicial"},{"mort":12,"elim":10,"carga":0},{"mort":10,"elim":5,"carga":0},{"mort":10,"elim":19,"carga":0},{"mort":20,"elim":6,"carga":0},{"mort":4,"elim":10,"carga":0},{"mort":5,"elim":338,"carga":16840,"ticket":"125262","fase":"Crescimento"},{"mort":6,"elim":0,"carga":0},{"mort":3,"elim":0,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":6,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":6,"elim":0,"carga":15950,"ticket":"125475","fase":"Crescimento"},{"mort":10,"elim":4,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":10,"elim":6,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":10,"elim":12,"carga":10400,"fase":"Final"},{"mort":1,"elim":0,"carga":0},{"mort":1,"elim":0,"carga":0},{"mort":1,"elim":0,"carga":15180,"ticket":"125741","fase":"Final"},{"mort":13,"elim":6,"carga":0},{"mort":12,"elim":20,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":25,"elim":4,"carga":12480,"ticket":"125891","fase":"Final"},{"mort":27,"elim":0,"carga":0}],"transf":[],"cortes":[],"ajustes":[{"dia":25,"kg":14500,"ts":1790609820400},{"dia":30,"kg":15500,"ts":1791033309074,"por":"tia061196hen@gmail.com"},{"dia":41,"kg":6000,"ts":1791976770561,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão G|2026-09-01":{"ini":6990,"dias":[{"mort":33,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":19,"elim":6,"carga":0},{"mort":30,"elim":15,"carga":0},{"mort":22,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0,"obs":"Tivemos vários pico de temperatura baixa justificando o peso baixo"},{"mort":34,"elim":5,"carga":14340,"ticket":"124659","fase":"Inicial"},{"mort":38,"elim":5,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":33,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":0},{"mort":28,"elim":0,"carga":0},{"mort":46,"elim":5,"carga":0,"obs":"Picos de frio no galpão justificando peso abaixo"},{"mort":28,"elim":210,"carga":0},{"mort":28,"elim":38,"carga":0},{"mort":15,"elim":75,"carga":19100,"ticket":"125015","fase":"Inicial"},{"mort":10,"elim":75,"carga":0},{"mort":13,"elim":109,"carga":0},{"mort":9,"elim":790,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":12,"elim":0,"carga":16210,"ticket":"125205","fase":"Crescimento"},{"mort":11,"elim":0,"carga":0},{"mort":15,"elim":127,"carga":0},{"mort":16,"elim":30,"carga":8000,"ticket":"125335","fase":"Crescimento"},{"mort":12,"elim":0,"carga":0},{"mort":6,"elim":15,"carga":0},{"mort":7,"elim":15,"carga":0},{"mort":4,"elim":10,"carga":0},{"mort":10,"elim":4,"carga":15280,"ticket":"125463","fase":"Crescimento"},{"mort":11,"elim":0,"carga":0},{"mort":19,"elim":16,"carga":11890,"ticket":"125578","fase":"Final"},{"mort":56,"elim":0,"carga":0},{"mort":58,"elim":25,"carga":0},{"mort":42,"elim":41,"carga":16300,"ticket":"125664","fase":"Final"},{"mort":25,"elim":11,"carga":0},{"mort":41,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":16580,"ticket":"125803","fase":"Final"},{"mort":60,"elim":0,"carga":0},{"mort":89,"elim":8,"carga":0},{"mort":104,"elim":0,"carga":14780,"ticket":"125894","fase":"Final"},{"mort":129,"elim":0,"carga":0}],"transf":[],"cortes":[],"ajustes":[{"dia":20,"kg":14000,"ts":null},{"dia":34,"kg":12500,"ts":1791222825555,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":17500,"ts":1791894137975,"por":"tia061196hen@gmail.com"},{"dia":43,"kg":9000,"ts":1791976786935,"por":"tia061196hen@gmail.com"}],"recup":true}};
+const RECUP_DET={"Galpão B|2026-08-31":{"ini":6680,"aloj":33500,"dias":[{"mort":98,"elim":0,"carga":0},{"mort":168,"elim":0,"carga":0,"obs":"Registro de onfalite que justifica mortalidade elevada. Usando medicação neo tc"},{"mort":192,"elim":56,"carga":0},{"mort":92,"elim":0,"carga":0},{"mort":62,"elim":0,"carga":0},{"mort":33,"elim":0,"carga":0,"obs":"Mortalidade reduzida medicamento feito 5 dias"},{"mort":27,"elim":15,"carga":9400,"ticket":"124583","fase":"Inicial","peso":179},{"mort":18,"elim":12,"carga":0},{"mort":20,"elim":8,"carga":0},{"mort":19,"elim":20,"carga":0},{"mort":10,"elim":19,"carga":8790,"ticket":"124753","fase":"Inicial"},{"mort":13,"elim":10,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0,"peso":450},{"mort":13,"elim":1,"carga":0},{"mort":12,"elim":10,"carga":15230,"ticket":"124934","fase":"Inicial"},{"mort":13,"elim":11,"carga":0},{"mort":16,"elim":0,"carga":0},{"mort":8,"elim":9,"carga":15150,"ticket":"125070"},{"mort":10,"elim":13,"carga":0},{"mort":7,"elim":0,"carga":0,"peso":982},{"mort":9,"elim":17,"carga":0},{"mort":10,"elim":6,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":12,"elim":4,"carga":21200,"ticket":"125318"},{"mort":9,"elim":7,"carga":4370,"ticket":"125344"},{"mort":10,"elim":8,"carga":0},{"mort":10,"elim":0,"carga":0,"peso":1635},{"mort":10,"elim":5,"carga":16460,"ticket":"125426","fase":"Crescimento"},{"mort":12,"elim":5,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":14,"elim":5,"carga":14480,"ticket":"125540","fase":"Final"},{"mort":12,"elim":10,"carga":0},{"mort":16,"elim":0,"carga":0},{"mort":21,"elim":0,"carga":14290,"ticket":"125594","fase":"Final","obs":"Peso de 35 dias só fêmeas","peso":2143},{"mort":21,"elim":0,"carga":14160,"ticket":"125646","fase":"Final"},{"mort":23,"elim":8,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":18,"elim":0,"carga":20020,"ticket":"125790","fase":"Final"},{"mort":20,"elim":0,"carga":6000,"ticket":"125847","fase":"Final"},{"mort":24,"elim":0,"carga":0},{"mort":30,"elim":5,"carga":0,"peso":3140},{"mort":33,"elim":0,"carga":8570,"ticket":"125929","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":40,"kg":28000,"ts":1791666000000,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":15000,"ts":1791812819512,"por":"tia061196hen@gmail.com"},{"dia":44,"kg":8500,"ts":1791976671776,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão C|2026-09-03":{"ini":6680,"aloj":32000,"dias":[{"mort":109,"elim":0,"carga":0,"obs":"Mesmo lote do galpão B diagnosticado com onfalite medicando com neo tc","hidro":5006.44},{"mort":100,"elim":0,"carga":0},{"mort":112,"elim":0,"carga":0},{"mort":55,"elim":25,"carga":0,"peso":105},{"mort":42,"elim":0,"carga":15340,"ticket":"124613","fase":"Inicial"},{"mort":38,"elim":0,"carga":0},{"mort":29,"elim":0,"carga":0,"peso":150},{"mort":23,"elim":20,"carga":0,"hidro":5016.39},{"mort":20,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":0},{"mort":38,"elim":0,"carga":0},{"mort":10,"elim":8,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":20,"elim":40,"carga":15200,"ticket":"124987","fase":"Inicial","obs":"Tivemos picos de temperatura baixa na primeira semana 27graus","peso":307},{"mort":10,"elim":32,"carga":0,"hidro":5034.4},{"mort":12,"elim":100,"carga":0},{"mort":15,"elim":28,"carga":0},{"mort":10,"elim":50,"carga":0},{"mort":9,"elim":40,"carga":0,"hidro":5056.48},{"mort":10,"elim":31,"carga":16250,"ticket":"125193","fase":"Crescimento"},{"mort":10,"elim":58,"carga":0,"peso":793,"hidro":5061.76},{"mort":11,"elim":340,"carga":0},{"mort":24,"elim":40,"carga":8200,"ticket":"125335","fase":"Crescimento","hidro":5072.33},{"mort":17,"elim":20,"carga":0},{"mort":32,"elim":0,"carga":0,"hidro":5084.11},{"mort":32,"elim":0,"carga":0},{"mort":20,"elim":13,"carga":14950,"ticket":"125464","fase":"Crescimento","hidro":5098.22},{"mort":17,"elim":7,"carga":0,"peso":1426},{"mort":9,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":32,"elim":0,"carga":17340,"ticket":"125604","fase":"Final"},{"mort":44,"elim":0,"carga":0},{"mort":38,"elim":0,"carga":15180,"ticket":"125666","fase":"Final","hidro":5150.45},{"mort":68,"elim":0,"carga":0,"peso":2177},{"mort":36,"elim":0,"carga":0,"hidro":5176.31},{"mort":69,"elim":0,"carga":17050,"ticket":"125848","fase":"Final"},{"mort":38,"elim":10,"carga":0},{"mort":37,"elim":0,"carga":0,"hidro":5195.52},{"mort":80,"elim":0,"carga":8470,"ticket":"125931","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":32,"kg":17000,"ts":1791225701363,"por":"tia061196hen@gmail.com"},{"dia":38,"kg":17000,"ts":1791733847750,"por":"tia061196hen@gmail.com"},{"dia":41,"kg":8000,"ts":1791976703084,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão D|2026-08-31":{"ini":7380,"aloj":28500,"dias":[{"mort":58,"elim":128,"carga":0},{"mort":42,"elim":0,"carga":0},{"mort":18,"elim":20,"carga":0},{"mort":15,"elim":6,"carga":0,"peso":109},{"mort":15,"elim":5,"carga":0},{"mort":27,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":9410,"ticket":"124584","fase":"Inicial","peso":170},{"mort":20,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":10,"elim":56,"carga":8780,"ticket":"124752","fase":"Inicial"},{"mort":12,"elim":0,"carga":0},{"mort":5,"elim":0,"carga":0},{"mort":16,"elim":8,"carga":0,"peso":421},{"mort":6,"elim":10,"carga":0},{"mort":11,"elim":0,"carga":0},{"mort":10,"elim":15,"carga":9580,"ticket":"124965","fase":"Inicial"},{"mort":11,"elim":0,"carga":0},{"mort":7,"elim":16,"carga":0},{"mort":21,"elim":50,"carga":0},{"mort":27,"elim":0,"carga":0,"peso":848},{"mort":12,"elim":0,"carga":14740,"ticket":"125152","fase":"Crescimento"},{"mort":30,"elim":0,"carga":14510,"ticket":"125217","fase":"Crescimento"},{"mort":33,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":0},{"mort":8,"elim":0,"carga":0},{"mort":24,"elim":0,"carga":0},{"mort":19,"elim":0,"carga":0,"peso":1423},{"mort":8,"elim":0,"carga":15260,"ticket":"125418","fase":"Crescimento"},{"mort":9,"elim":0,"carga":0},{"mort":23,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":14960,"ticket":"125545","fase":"Crescimento"},{"mort":21,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":30,"elim":0,"carga":10390,"ticket":"125610","fase":"Final","obs":"Esse peso de 35 dias vale ressaltar que são pesados só fêmeas","peso":2124},{"mort":30,"elim":0,"carga":0},{"mort":40,"elim":0,"carga":0},{"mort":40,"elim":0,"carga":16610,"ticket":"125731","fase":"Final"},{"mort":39,"elim":0,"carga":10480,"ticket":"125851","fase":"Final"},{"mort":40,"elim":0,"carga":6240,"ticket":"125847","fase":"Final"},{"mort":26,"elim":0,"carga":0},{"mort":42,"elim":0,"carga":0,"peso":3036},{"mort":37,"elim":0,"carga":11040,"ticket":"125930","fase":"Final"}],"transf":[],"cortes":[],"ajustes":[{"dia":28,"kg":8500,"ts":1790598316462},{"dia":30,"kg":16000,"ts":1790779664911,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":12000,"ts":1791813334498,"por":"tia061196hen@gmail.com"},{"dia":44,"kg":10000,"ts":1791976721659,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão E|2026-09-01":{"ini":7380,"aloj":34800,"dias":[{"mort":51,"elim":38,"carga":0},{"mort":33,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":26,"elim":0,"carga":0,"peso":110},{"mort":24,"elim":0,"carga":0},{"mort":16,"elim":20,"carga":0},{"mort":27,"elim":0,"carga":0,"peso":157},{"mort":20,"elim":0,"carga":15910,"ticket":"124656","fase":"Inicial"},{"mort":9,"elim":5,"carga":0},{"mort":7,"elim":5,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":10,"elim":4,"carga":0},{"mort":15,"elim":0,"carga":0},{"mort":12,"elim":4,"carga":0,"peso":390},{"mort":10,"elim":8,"carga":0},{"mort":16,"elim":0,"carga":18800,"ticket":"124972","fase":"Inicial"},{"mort":10,"elim":7,"carga":0},{"mort":10,"elim":15,"carga":0},{"mort":8,"elim":13,"carga":0},{"mort":11,"elim":19,"carga":0},{"mort":6,"elim":45,"carga":15990,"ticket":"125157","fase":"Crescimento","obs":"Ótimo peso aos 21 dias mostrando boa recuperação e evolução do lote","peso":900},{"mort":3,"elim":5,"carga":0},{"mort":8,"elim":0,"carga":1000,"ticket":"125217","fase":"Crescimento"},{"mort":3,"elim":3,"carga":0},{"mort":14,"elim":70,"carga":16020,"ticket":"125343","fase":"Crescimento"},{"mort":4,"elim":0,"carga":0},{"mort":5,"elim":8,"carga":0},{"mort":6,"elim":4,"carga":17060,"ticket":"125429","fase":"Crescimento","peso":1561},{"mort":3,"elim":8,"carga":0},{"mort":2,"elim":14,"carga":0},{"mort":5,"elim":6,"carga":0},{"mort":13,"elim":4,"carga":13540,"ticket":"125575","fase":"Final"},{"mort":9,"elim":3,"carga":0},{"mort":26,"elim":0,"carga":15540,"ticket":"125595","fase":"Final"},{"mort":22,"elim":5,"carga":0,"peso":2141},{"mort":20,"elim":5,"carga":14450,"ticket":"125690","fase":"Final"},{"mort":34,"elim":3,"carga":0},{"mort":28,"elim":0,"carga":0},{"mort":15,"elim":4,"carga":16600,"ticket":"125858","fase":"Final"},{"mort":25,"elim":6,"carga":0},{"mort":34,"elim":0,"carga":14880,"ticket":"125887","fase":"Final"},{"mort":30,"elim":8,"carga":0,"peso":2973}],"transf":[],"cortes":[],"ajustes":[{"dia":15,"kg":5000,"ts":null},{"dia":31,"kg":9000,"ts":1790963193539,"por":"tia061196hen@gmail.com"},{"dia":35,"kg":15500,"ts":1791284372860,"por":"tia061196hen@gmail.com"},{"dia":43,"kg":11000,"ts":1791976749976,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão F|2026-09-03":{"ini":6990,"aloj":34800,"dias":[{"mort":30,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0,"peso":104},{"mort":10050,"elim":0,"carga":0,"obs":"Tivemos um acidente com turbina a gás ocorrendo a uma mortalidade em massa"},{"mort":100,"elim":0,"carga":14570,"ticket":"124676","fase":"Inicial"},{"mort":19,"elim":0,"carga":0,"peso":141},{"mort":25,"elim":2,"carga":0},{"mort":32,"elim":0,"carga":0},{"mort":17,"elim":0,"carga":0},{"mort":20,"elim":3,"carga":0},{"mort":21,"elim":4,"carga":0},{"mort":23,"elim":50,"carga":0},{"mort":9,"elim":20,"carga":0,"peso":304},{"mort":18,"elim":20,"carga":10780,"ticket":"125028, 125027","fase":"Inicial"},{"mort":12,"elim":10,"carga":0},{"mort":10,"elim":5,"carga":0},{"mort":10,"elim":19,"carga":0},{"mort":20,"elim":6,"carga":0},{"mort":4,"elim":10,"carga":0},{"mort":5,"elim":338,"carga":16840,"ticket":"125262","fase":"Crescimento","peso":750},{"mort":6,"elim":0,"carga":0},{"mort":3,"elim":0,"carga":0},{"mort":9,"elim":0,"carga":0},{"mort":6,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0},{"mort":6,"elim":0,"carga":15950,"ticket":"125475","fase":"Crescimento"},{"mort":10,"elim":4,"carga":0,"peso":1535},{"mort":10,"elim":0,"carga":0},{"mort":10,"elim":6,"carga":0},{"mort":12,"elim":0,"carga":0},{"mort":10,"elim":12,"carga":10400,"fase":"Final"},{"mort":1,"elim":0,"carga":0},{"mort":1,"elim":0,"carga":0},{"mort":1,"elim":0,"carga":15180,"ticket":"125741","fase":"Final","peso":1979},{"mort":13,"elim":6,"carga":0},{"mort":12,"elim":20,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":25,"elim":4,"carga":12480,"ticket":"125891","fase":"Final"},{"mort":27,"elim":0,"carga":0}],"transf":[],"cortes":[],"ajustes":[{"dia":25,"kg":14500,"ts":1790609820400},{"dia":30,"kg":15500,"ts":1791033309074,"por":"tia061196hen@gmail.com"},{"dia":41,"kg":6000,"ts":1791976770561,"por":"tia061196hen@gmail.com"}],"recup":true},"Galpão G|2026-09-01":{"ini":6990,"aloj":32500,"dias":[{"mort":33,"elim":0,"carga":0},{"mort":25,"elim":0,"carga":0},{"mort":20,"elim":0,"carga":0},{"mort":19,"elim":6,"carga":0},{"mort":30,"elim":15,"carga":0},{"mort":22,"elim":0,"carga":0},{"mort":10,"elim":0,"carga":0,"obs":"Tivemos vários pico de temperatura baixa justificando o peso baixo","peso":130},{"mort":34,"elim":5,"carga":14340,"ticket":"124659","fase":"Inicial"},{"mort":38,"elim":5,"carga":0},{"mort":31,"elim":0,"carga":0},{"mort":33,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":0},{"mort":28,"elim":0,"carga":0},{"mort":46,"elim":5,"carga":0,"obs":"Picos de frio no galpão justificando peso abaixo","peso":308},{"mort":28,"elim":210,"carga":0},{"mort":28,"elim":38,"carga":0},{"mort":15,"elim":75,"carga":19100,"ticket":"125015","fase":"Inicial"},{"mort":10,"elim":75,"carga":0},{"mort":13,"elim":109,"carga":0},{"mort":9,"elim":790,"carga":0},{"mort":10,"elim":0,"carga":0,"peso":707},{"mort":12,"elim":0,"carga":16210,"ticket":"125205","fase":"Crescimento"},{"mort":11,"elim":0,"carga":0},{"mort":15,"elim":127,"carga":0},{"mort":16,"elim":30,"carga":8000,"ticket":"125335","fase":"Crescimento"},{"mort":12,"elim":0,"carga":0},{"mort":6,"elim":15,"carga":0},{"mort":7,"elim":15,"carga":0,"peso":1408},{"mort":4,"elim":10,"carga":0},{"mort":10,"elim":4,"carga":15280,"ticket":"125463","fase":"Crescimento"},{"mort":11,"elim":0,"carga":0},{"mort":19,"elim":16,"carga":11890,"ticket":"125578","fase":"Final"},{"mort":56,"elim":0,"carga":0},{"mort":58,"elim":25,"carga":0},{"mort":42,"elim":41,"carga":16300,"ticket":"125664","fase":"Final","peso":2050},{"mort":25,"elim":11,"carga":0},{"mort":41,"elim":0,"carga":0},{"mort":35,"elim":0,"carga":16580,"ticket":"125803","fase":"Final"},{"mort":60,"elim":0,"carga":0},{"mort":89,"elim":8,"carga":0},{"mort":104,"elim":0,"carga":14780,"ticket":"125894","fase":"Final"},{"mort":129,"elim":0,"carga":0,"peso":2778}],"transf":[],"cortes":[],"ajustes":[{"dia":20,"kg":14000,"ts":null},{"dia":34,"kg":12500,"ts":1791222825555,"por":"tia061196hen@gmail.com"},{"dia":42,"kg":17500,"ts":1791894137975,"por":"tia061196hen@gmail.com"},{"dia":43,"kg":9000,"ts":1791976786935,"por":"tia061196hen@gmail.com"}],"recup":true}};
 function fazRodadas(){
-  const L0=[];GALPOES.forEach((g,gi)=>{atualizaCamaHist(g);(g.hist||[]).forEach(r=>L0.push({...r,gi,galpao:g.L.galpao,det:r.det||RECUP_DET[(r.galpao||g.L.galpao)+"|"+r.alojamento]||null}))});
+  const L0=[];(ARQ?ARQ.real:GALPOES).forEach((g,gi)=>{atualizaCamaHist(g);(g.hist||[]).forEach(r=>L0.push({...r,gi,galpao:g.L.galpao,det:detDe({...r,galpao:r.galpao||g.L.galpao})}))});
   L0.sort((a,b)=>a.abate.localeCompare(b.abate));
   const rod=[];L0.forEach(r=>{const t=new Date(r.abate+"T00:00:00").getTime(),u=rod[rod.length-1];
     if(u&&t-u.fim<=20*864e5&&!u.lotes.some(x=>x.gi===r.gi)){u.lotes.push(r);u.fim=Math.max(u.fim,t)}else rod.push({ini:t,fim:t,lotes:[r]})});
@@ -1157,7 +1224,196 @@ $("fazPdf").addEventListener("click",()=>{const R=window.__faz&&window.__faz.R;i
 $("fazCsv").addEventListener("click",()=>{const f=window.__faz;if(!f)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`;
   const rows=[["Ticket","Fase","Data","Galpão","Kg"]];f.grupos.forEach(gr=>gr.partes.forEach((p,i)=>rows.push([gr.tk||gr.obs,gr.fase||"",gr.datas[Math.min(i,gr.datas.length-1)].toLocaleDateString("pt-BR"),p.g,String(p.kg).replace(".",",")])));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`tickets-lotes-encerrados-${isoD(new Date(f.R.fim))}.csv`;a.click()});
-function renderRelatorio(){renderPesoInteg();renderZoo();renderFaz();
+/* ===================== v2: fim do lote, fechamento e lotes anteriores ===================== */
+const sMin=S2=>({dias:S2.dias||[],estoqueInicial:+S2.estoqueInicial||0,ajustes:S2.ajustes||[],transf:S2.transf||[],cortes:S2.cortes||[],gastos:S2.gastos||[],pesos:{0:(S2.pesos||{})[0]||44},hidroInicial:S2.hidroInicial!=null?S2.hidroInicial:null});
+const fmtDM=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(","," às");
+let saidaEdit=false;
+function renderFimLote(){
+  const box=$("fimLote");if(!box)return;
+  if(ARQ){const x=ARQ.refs[cur];if(!x){box.innerHTML="";return}const h=x.h;
+    box.innerHTML=`<div class="card fim-card"><div class="card-h"><h2 class="card-t">Lote ${h.lote} encerrado</h2><span class="pill ok">Abate ${fmtData(h.abate)}</span></div>
+      <div class="kpis" style="margin:8px 0 6px">${[["Aves carregadas",nf(h.aves)],["Peso médio",nf(h.peso,3)+" kg"],["Conversão",h.conv?nf(h.conv,3):"–"],["IEP",h.iep?nf(h.iep):"–"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+      ${S.idade<idadeSaida(L)?`<p class="sub" style="margin:4px 0 0">Faltam lançar os dias ${S.idade+1} a ${idadeSaida(L)} deste lote. Se quiser, lance em <b>Lançar dia</b>.</p>`:""}
+      <div class="cfg-actions"><button class="btn ghost" type="button" data-fim="fech">Ver ou corrigir o fechamento</button></div></div>`;return}
+  const ih=idadeHoje(L),cA=corteAtivo(S),sa=L.saida&&L.saida.data?L.saida:null,fi=L.fechInteg;
+  if(ih<35&&!cA&&!sa&&!fi&&!(cortesDe(S).length)){box.innerHTML="";return}
+  const passo=(ok,t,sub,btn)=>`<div class="ajrow"><div><b>${ok?'<i class="ok-txt" style="font-style:normal">✓</i> ':""}${t}</b><span>${sub}</span></div>${btn||""}</div>`;
+  const ct=cortesDe(S).slice().sort((a,b)=>b.ts-a.ts)[0];
+  let h=`<div class="card fim-card"><div class="card-h"><h2 class="card-t">Fim do lote</h2>${sa?'<span class="pill warn">Aguardando fechamento</span>':""}</div>`;
+  h+=passo(!!ct,"Corte da ração",ct?`Cortada em ${fmtDM(ct.ts)}${ct.volta?`, voltou em ${fmtDM(ct.volta)}`:""}.`:"Registre quando a ração for cortada para o abate.",ct?"":`<button class="sbtn" type="button" data-fim="corte">Registrar</button>`);
+  if(saidaEdit&&!bloqueado){h+=`<form id="saidaForm" style="margin:10px 0"><p class="sub" style="margin:0">A partir da saída, a idade, o peso estimado e o consumo param de contar.</p>
+      <div class="two"><label>Data da saída<input id="saData" type="date" required value="${sa?sa.data:isoD(new Date())}" max="${isoD(new Date())}"></label><label>Aves carregadas<small>Opcional</small><input id="saAves" type="number" inputmode="numeric" min="1" value="${sa&&sa.aves?sa.aves:""}"></label></div>
+      <div class="cfg-actions"><button class="btn" type="submit">Salvar saída</button><button class="btn ghost" type="button" data-fim="cancel">Cancelar</button></div></form>`}
+  else h+=passo(!!sa,"Saída das aves",sa?`Carregadas em ${fmtData(sa.data)}, com ${idadeSaida(L)} dias${sa.aves?`, ${nf(sa.aves)} aves`:""}. O lote parou de contar nesse dia.`:"Quando o caminhão levar as aves, registre aqui: o lote para de contar dias.",
+    sa?`<button class="sbtn" type="button" data-fim="saida">Alterar</button>`:`<button class="sbtn" type="button" data-fim="saida">Registrar</button>`);
+  h+=passo(!!fi,"Fechamento da integradora",fi?`Lançado: peso ${nf(fi.peso,3)} kg${fi.aves?`, ${nf(fi.aves)} aves`:""}. Veja a comparação no Relatório.`:"Quando chegar o fechamento, lance os números para o app comparar com os seus.",`<button class="sbtn" type="button" data-fim="fech">${fi?"Ver":"Lançar"}</button>`);
+  h+=passo(false,"Encerrar o lote","Guarda tudo em Lotes anteriores e começa um lote novo, limpo.",`<button class="sbtn" type="button" data-fim="enc">Encerrar</button>`);
+  box.innerHTML=h+"</div>";
+}
+$("fimLote").addEventListener("click",e=>{
+  const b=e.target.closest("[data-fim]");if(!b)return;const a=b.dataset.fim;
+  if(a==="fech"){showTab("relatorio");relTab("galpao");setTimeout(()=>$("fechTit").scrollIntoView({behavior:"smooth",block:"start"}),60);return}
+  if(bloqueado){toast(msgBloq());return}
+  if(a==="corte"){abreRc("corte");$("ajusteBox").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(a==="saida"){saidaEdit=true;renderFimLote()}
+  else if(a==="cancel"){saidaEdit=false;renderFimLote()}
+  else if(a==="enc"){fillCfg(cur);showTab("config");$("encOpen").click();setTimeout(()=>$("encTitle").scrollIntoView({behavior:"smooth",block:"start"}),60)}
+});
+$("fimLote").addEventListener("submit",e=>{
+  if(e.target.id!=="saidaForm")return;e.preventDefault();if(bloqueado){toast(msgBloq());return}
+  const dt=$("saData").value,av=+$("saAves").value||null;if(!dt)return;
+  const id=Math.round((parseD(dt)-L.alojamento)/864e5);
+  if(id<S.idade){toast(`Já há dias lançados até o dia ${S.idade}. A saída precisa ser no dia ${S.idade} ou depois.`);return}
+  if(id<1){toast("A data precisa ser depois do alojamento.");return}
+  if(av&&av>L.alojadas){toast("As aves carregadas não podem passar das alojadas.");return}
+  L.saida={data:dt,aves:av,por:quem()};saidaEdit=false;renderAll();toast(`Saída registrada: o lote parou nos ${id} dias.`);
+});
+
+/* ----- fechamento da integradora ----- */
+const FECH_CAMPOS=[["data","Data do abate","date"],["aves","Aves carregadas","int"],["peso","Peso médio (kg)","dec3"],["mort","Mortalidade total (mortas + eliminadas)","int"],["enviada","Ração enviada (kg)","int"],["sobra","Sobra recolhida (kg)","int"],["consumida","Ração consumida (kg)","int"],["conv","Conversão","dec3"],["valor","Valor líquido (R$)","dec2"]];
+function fechComparacao(g,f){
+  const S2=g.S,L2=g.L,sm=a=>(a||[]).reduce((t,x)=>t+(+x||0),0),perd=sm(S2.mort)+sm(S2.elim),viv=L2.alojadas-perd;
+  const rec=(+S2.estoqueInicial||0)+(S2.dias||[]).reduce((a,d)=>a+(+d.carga||0),0),tf=transfLiq(S2);
+  const silo=Math.max(0,estoqueAgoraDe(g).kg),sob=f.sobra!=null?+f.sobra:silo,cons=Math.max(0,rec+tf-sob);
+  const aves=f.aves||viv,conv=f.peso>0&&aves>0?cons/(aves*f.peso):null;
+  const R=[],faltam=Math.max(0,(idadeSaida(L2)||S2.idade)-S2.idade);
+  const add=(nome,iv,av,fmt,lim,dica)=>{if(iv==null||iv===""||av==null)return;const d=+iv-av;R.push({nome,iv:fmt(+iv),av:fmt(av),d,ds:(d>0?"+":d<0?"−":"")+fmt(Math.abs(d)),dif:Math.abs(d)>lim,dica})};
+  const n0=v=>nf(Math.round(v)),n3=v=>nf(v,3);
+  add("Aves carregadas",f.aves,viv,n0,Math.max(30,L2.alojadas*0.001),`No app ficam ${n0(viv)} aves vivas (alojadas − mortas − eliminadas lançadas).${faltam?` Faltam lançar ${faltam} ${faltam===1?"dia":"dias"} de mortalidade.`:""} Diferença costuma ser mortalidade não lançada, erro na contagem do alojamento ou do carregamento.`);
+  add("Mortalidade total",f.mort,perd,n0,30,`O app soma ${n0(sm(S2.mort))} mortas e ${n0(sm(S2.elim))} eliminadas.${faltam?` Faltam ${faltam} ${faltam===1?"dia":"dias"} para lançar.`:""} Confira dias sem lançamento ou digitados errado em Lançar dia.`);
+  add("Ração enviada",f.enviada,rec,n0,100,`A soma dos tickets no app é ${n0(rec)} kg. ${f.enviada>rec?"A integradora mandou mais: pode faltar ticket lançado ou carga digitada com menos kg.":"O app tem mais: confira ticket repetido ou digitado com kg a mais."}`);
+  add("Sobra recolhida",f.sobra,silo,n0,300,`O app estimou ${n0(silo)} kg no silo. Diferença grande indica estoque sem ajuste recente ou consumo diferente do estimado.`);
+  add("Ração consumida",f.consumida,cons,n0,Math.max(300,cons*0.003),`No app: tickets ${n0(rec)}${tf?` ${tf>0?"+":"−"} transferências ${n0(Math.abs(tf))}`:""} − sobra ${n0(sob)} = ${n0(cons)} kg.`);
+  add("Conversão",f.conv,conv,n3,0.01,"Segue as diferenças de ração, aves e peso acima.");
+  if(f.aves)R.push({nome:"Viabilidade",iv:nf(f.aves/L2.alojadas*100,2)+"%",av:nf(viv/L2.alojadas*100,2)+"%",ds:"",dif:false});
+  return {R,cons,conv,rec,tf,silo,viv};
+}
+let fechEdit=false;
+function renderPesoInteg(){
+  const box=$("piBox");if(!box)return;
+  const g=GALPOES[cur],f=L.fechInteg||(L.pesoInteg&&L.pesoInteg.kg?{peso:L.pesoInteg.kg,data:L.pesoInteg.data,aves:L.pesoInteg.aves}:null);
+  if(fechEdit!==false&&fechEdit!==cur)fechEdit=false;
+  if(fechEdit!==false&&$("fechForm"))return;
+  if(fechEdit===false&&!f){box.innerHTML=`<p class="sub" style="margin:0">Quando a integradora mandar o fechamento do lote (foto ou PDF), lance aqui os números. O app compara com os seus e aponta onde estão as diferenças.</p><div class="cfg-actions no-print"><button class="btn" type="button" id="fechAbrir">Lançar fechamento</button></div>`;return}
+  if(fechEdit!==false){const v=k=>f&&f[k]!=null?f[k]:"";const sa=L.saida&&L.saida.data?L.saida:{};
+    box.innerHTML=`<form id="fechForm" class="no-print" style="display:grid;gap:10px;border:0;padding:0;background:none"><p class="sub" style="margin:0">Só o peso é obrigatório. Preencha o que vier no fechamento: quanto mais campos, mais completa a comparação.</p>
+      <div class="two">${FECH_CAMPOS.map(([k,t,tp])=>`<label>${t}<input id="fc_${k}" ${tp==="date"?'type="date"':`type="text" inputmode="decimal"`} value="${tp==="date"?(v(k)||sa.data||L.abatePrev||""):(v(k)===""?(k==="aves"&&sa.aves?sa.aves:""):String(v(k)).replace(".",","))}"${k==="peso"?" required":""}></label>`).join("")}</div>
+      <div class="cfg-actions"><button class="btn" type="submit">Salvar fechamento</button><button class="btn ghost" type="button" id="fechCancel">Cancelar</button></div></form>`;return}
+  const C=fechComparacao(g,f),nd=C.R.filter(x=>x.dif).length;
+  box.innerHTML=`<div class="kpis" style="margin:0">${[["Peso de saída",nf(f.peso,3)+" kg",f.data?"abate "+fmtData(f.data):""],["Conversão pelo app",C.conv?nf(C.conv,3):"–",`${nf(Math.round(C.cons))} kg ÷ ${nf(Math.round((f.aves||C.viv)*f.peso))} kg vivos`],["Diferenças",nd?`${nd} ${nd===1?"ponto":"pontos"}`:"Nenhuma",nd?"veja abaixo o que conferir":"os números batem"]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="${a==="Diferenças"?(nd?"al-txt":"ok-txt"):""}">${b}</b><small>${c}</small></div>`).join("")}</div>
+    ${C.R.length?`<div class="tbl" style="margin:10px 0 4px"><table class="cmp"><thead><tr><th>Item</th><th>Integradora</th><th>App</th><th>Dif.</th></tr></thead><tbody>${C.R.map(x=>`<tr class="${x.dif?"dif":""}"><td><b>${x.nome}</b>${x.dif&&x.dica?`<span class="dica">${x.dica}</span>`:""}</td><td>${x.iv}</td><td>${x.av}</td><td class="${x.dif?"neg":""}">${x.ds||"–"}</td></tr>`).join("")}</tbody></table></div>`:""}
+    ${f.valor!=null&&f.valor!==""?`<p class="sub" style="margin:4px 0">Valor líquido informado: <b>${brl(+f.valor)}</b>.</p>`:""}
+    <p class="sub" style="font-size:.82rem;margin:4px 0 0">Em vermelho, o que passou da tolerância. ${ARQ?"Ao salvar, o resultado do lote encerrado é atualizado com esses números.":"Ao encerrar o lote, esses números já vêm preenchidos."}</p>
+    <div class="cfg-actions no-print" style="margin-top:8px"><button class="btn ghost" type="button" id="fechAbrir">Editar fechamento</button><button class="sbtn danger" type="button" id="fechDel">Remover</button></div>`;
+}
+$("piBox").addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="fechAbrir"){if(bloqueado){toast(msgBloq());return}fechEdit=cur;renderPesoInteg()}
+  else if(id==="fechCancel"){fechEdit=false;$("piBox").innerHTML="";renderPesoInteg()}
+  else if(id==="fechDel"){if(bloqueado){toast(msgBloq());return}const b=e.target;if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("confirm");b.textContent="Remover"}},4000);return}
+    delete L.fechInteg;delete L.pesoInteg;renderAll();toast("Fechamento removido.")}
+});
+$("piBox").addEventListener("submit",e=>{
+  e.preventDefault();if(bloqueado){toast(msgBloq());return}
+  const f={};for(const [k,,tp] of FECH_CAMPOS){const raw=$("fc_"+k).value;if(tp==="date"){f[k]=raw||null;continue}const v=parseDec(raw);f[k]=v==null?null:v}
+  if(f.peso>50)f.peso/=1000;if(f.conv>10)f.conv/=1000;
+  if(!(f.peso>=0.3&&f.peso<=6)){toast("Informe o peso médio em kg, por exemplo 3,150.");return}
+  if(f.aves&&f.aves>L.alojadas){toast("As aves carregadas não podem passar das alojadas.");return}
+  f.por=quem();L.fechInteg=f;L.pesoInteg={kg:f.peso,data:f.data,aves:f.aves};fechEdit=false;
+  if(ARQ){const h=ARQ.refs[cur].h;if(f.aves)h.aves=f.aves;h.peso=f.peso;if(f.sobra!=null)h.sobra=f.sobra;if(f.valor!=null)h.valor=f.valor;if(f.data){h.abate=f.data;L.saida={data:f.data,aves:h.aves}}h.editado={ts:Date.now(),por:quem()}}
+  renderAll();toast("Fechamento salvo. Confira as diferenças apontadas.");
+});
+
+/* ----- Relatório: sub-abas ----- */
+let relAtual="galpao";
+function relTab(t){relAtual=t;document.querySelectorAll("#relNav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.rel===t));$("relGalpao").hidden=t!=="galpao";$("relFazenda").hidden=t!=="fazenda";$("relLotes").hidden=t!=="lotes";}
+document.querySelectorAll("#relNav button").forEach(b=>b.addEventListener("click",()=>{relTab(b.dataset.rel);window.scrollTo({top:0})}));
+
+/* ----- Lotes anteriores: abre o app inteiro no lote ----- */
+function renderLotesLista(){
+  const box=$("lotesLista");if(!box)return;const rod=fazRodadas();
+  if(!rod.length){box.innerHTML='<p class="sub">Quando um lote for encerrado, ele aparece aqui.</p>';return}
+  const fd=t=>new Date(t).toLocaleDateString("pt-BR");
+  box.innerHTML=rod.map((R,ri)=>{const al=R.lotes.map(r=>parseD(r.alojamento).getTime()),ini=Math.min(...al);
+    const aves=R.lotes.reduce((a,r)=>a+(r.aves||0),0),kg=R.lotes.reduce((a,r)=>a+(r.kg||r.aves*r.peso||0),0),rac=R.lotes.reduce((a,r)=>a+(r.racao||0),0);
+    const ab=ARQ?ARQ.R&&ARQ.R.ini===R.ini:false;
+    return `<div class="lote-card"${ab?' style="border-color:var(--corn)"':""}><h3>Lote de ${fd(ini).slice(0,5)} a ${fd(R.fim)}</h3><p>${R.lotes.length} ${R.lotes.length===1?"galpão":"galpões"} · ${nf(aves)} aves · conversão ${kg?nf(rac/kg,3):"–"}${ab?" · aberto agora":""}</p>
+      <div class="lote-gs">${R.lotes.slice().sort((a,b)=>a.galpao.localeCompare(b.galpao,"pt",{numeric:true})).map(r=>`<button type="button" data-ri="${ri}" data-gi="${r.gi}">${esc(r.galpao)}<small>abate ${fmtData(r.abate).slice(0,5)} · CA ${r.conv?nf(r.conv,3):"–"}</small></button>`).join("")}</div></div>`}).join("");
+}
+$("lotesLista").addEventListener("click",e=>{const b=e.target.closest("[data-ri]");if(b)entrarArquivo(+b.dataset.ri,+b.dataset.gi)});
+function galpaoDoLote(h,gReal){
+  if(!h.arq){
+    const d=detDe({...h,galpao:h.galpao||gReal.L.galpao})||{ini:0,dias:[]};
+    const dias=JSON.parse(JSON.stringify(d.dias||[]));
+    dias.forEach(x=>{if(x.mort==null)x.mort=0;if(x.elim==null)x.elim=0;if(x.carga==null)x.carga=0});
+    if(d.aloj&&h.alojadas<d.aloj&&dias.length){const dif=d.aloj-h.alojadas;let k=0;dias.forEach((x,i)=>{if(x.mort>dias[k].mort)k=i});if(dias[k].mort>=dif)dias[k].mort-=dif}
+    (h.pesagens||[]).forEach(p=>{if(dias[p.d-1]&&!(dias[p.d-1].peso>0))dias[p.d-1].peso=p.peso});
+    h.arq={L:{galpao:h.galpao||gReal.L.galpao,linhagem:h.linhagem,alojadas:h.alojadas,alojamento:h.alojamento,relAgua:gReal.L.relAgua||1.8,fases:gReal.L.fases},
+      S:{dias,estoqueInicial:+d.ini||0,ajustes:(d.ajustes||[]).slice(),transf:(d.transf||[]).slice(),cortes:(d.cortes||[]).slice(),gastos:(d.gastos||[]).slice(),pesos:{0:h.peso0||44},hidroInicial:null},SILO:{...gReal.SILO}};
+    if(d.recup)h.arq.recup=true;delete h.det;
+  }
+  const A=h.arq,S2=JSON.parse(JSON.stringify(A.S));Object.assign(S2,{idade:S2.dias.length,racaoAt:{},racaoTotal:0,mort:[],consumos:[],estoque:0});
+  const Lv={...A.L,alojamento:parseD(A.L.alojamento),saida:{data:h.abate,aves:h.aves}};if(h.fechInteg)Lv.fechInteg=h.fechInteg;delete Lv.pesoInteg;
+  if(!Array.isArray(gReal.camas))gReal.camas=[];
+  return {L:Lv,S:S2,SILO:{...(A.SILO||gReal.SILO)},hist:[],camas:gReal.camas,arqRef:{lote:h.lote}};
+}
+function resumoDoLote(h,v){
+  const S2=v.S,L2=v.L,sm=a=>(a||[]).reduce((t,x)=>t+(+x||0),0);
+  h.galpao=L2.galpao;h.linhagem=L2.linhagem;h.alojadas=L2.alojadas;h.alojamento=isoD(L2.alojamento);
+  h.idade=Math.max(1,Math.round((parseD(h.abate)-L2.alojamento)/864e5));
+  if(S2.dias.length>=h.idade-1||h.mortT==null){h.mortT=sm(S2.mort);h.elimT=sm(S2.elim)}
+  const rec=(+S2.estoqueInicial||0)+S2.dias.reduce((a,d)=>a+(+d.carga||0),0),tf=(S2.transf||[]).length?transfLiq(S2):(+h.racaoTransf||0);
+  h.racaoRecebida=rec;h.racaoTransf=tf;h.racao=Math.max(0,rec+tf-(+h.sobra||0));
+  h.kg=h.aves*h.peso;h.conv=h.racao>0&&h.kg>0?h.racao/h.kg:null;h.viab=h.aves/h.alojadas*100;h.iep=h.conv?h.viab*h.peso/(h.idade*h.conv)*100:null;
+  h.peso0=(S2.pesos||{})[0]||h.peso0;h.gmd=(h.peso*1000-(h.peso0||44))/h.idade;
+  h.gastos=(S2.gastos||[]).reduce((a,x)=>a+(+x.val||0),0);const gc={};(S2.gastos||[]).forEach(x=>gc[x.cat]=(gc[x.cat]||0)+x.val);h.gastosCat=gc;
+  h.lucro=(h.valor||0)+(h.cama||0)-h.gastos;
+  const pad=PADROES[L2.linhagem]||PADROES["Ross 308"];
+  h.pesagens=Object.keys(S2.pesos||{}).map(Number).filter(d=>d>0).sort((a,b)=>a-b).map(d=>{const perd=sm((S2.mort||[]).slice(0,d))+sm((S2.elim||[]).slice(0,d)),viv=L2.alojadas-perd,p=S2.pesos[d],r=(S2.racaoAt||{})[d];
+    return {d,peso:p,padrao:Math.round(padTab(pad,d)),conv:r&&viv>0?r/(viv*p/1000):null,viab:viv/L2.alojadas*100}});
+  let aguaT=0,racaoAg=0;(S2.agua||[]).forEach((x,i)=>{if(x!=null){aguaT+=x;racaoAg+=(S2.consumos||[])[i]||0}});h.aguaT=aguaT||null;h.relAgua=racaoAg?aguaT/racaoAg:null;
+}
+function sincronizaArquivo(){
+  if(!ARQ)return;
+  GALPOES.forEach((v,k)=>{const x=ARQ.refs[k];if(!x)return;const h=x.h;
+    const Ls={...v.L,alojamento:isoD(v.L.alojamento)};delete Ls.saida;delete Ls.fechInteg;delete Ls.pesoInteg;delete Ls.encerrado;
+    h.arq={...h.arq,L:Ls,S:JSON.parse(JSON.stringify(sMin(v.S))),SILO:{...v.SILO}};
+    if(v.L.fechInteg)h.fechInteg=v.L.fechInteg;else delete h.fechInteg;
+    resumoDoLote(h,v)});
+}
+function entrarArquivo(ri,gi){
+  if(ARQ)sairArquivo(true);
+  const R=fazRodadas()[ri];if(!R)return;
+  const refs=R.lotes.map(r=>{const g=GALPOES[r.gi];return {gi:r.gi,lote:r.lote,h:(g.hist||[]).find(x=>x.lote===r.lote),gReal:g}}).filter(x=>x.h)
+    .sort((a,b)=>a.gReal.L.galpao.localeCompare(b.gReal.L.galpao,"pt",{numeric:true}));
+  if(!refs.length)return;
+  const virt=refs.map(x=>galpaoDoLote(x.h,x.gReal));
+  ARQ={real:GALPOES.slice(),curReal:cur,refs,R};
+  GALPOES.splice(0,GALPOES.length,...virt);
+  GALPOES.forEach(g=>recalcula(g.S));
+  editDia=null;fechEdit=false;saidaEdit=false;
+  document.body.classList.add("arq");
+  useGalpao(Math.max(0,refs.findIndex(x=>x.gi===gi)));renderAll();showTab("hoje");
+  toast(`Abrindo o lote ${refs[0].lote} do ${L.galpao}. Para voltar, toque em Voltar ao lote atual.`);
+}
+function sairArquivo(silencioso){
+  if(!ARQ)return;sincronizaArquivo();const c=ARQ.curReal;
+  GALPOES.splice(0,GALPOES.length,...ARQ.real);ARQ=null;document.body.classList.remove("arq");
+  editDia=null;fechEdit=false;useGalpao(Math.min(c,GALPOES.length-1));
+  if(silencioso)return;renderAll();showTab("relatorio");relTab("lotes");
+}
+function renderArqBar(){
+  const b=$("arqBar");if(!b)return;b.hidden=!ARQ;if(!ARQ)return;
+  const x=ARQ.refs[cur],h=x&&x.h;
+  $("arqTit").textContent=h?`Lote ${h.lote} · ${L.galpao}`:"Lote anterior";
+  $("arqSub").textContent=h?`De ${fmtData(h.alojamento)} a ${fmtData(h.abate)}. Alterações aqui ficam no lote encerrado.`:"";
+}
+$("arqSair").addEventListener("click",()=>sairArquivo());
+/* menu de ações do silo fecha ao escolher */
+document.querySelector("#siloMenu .menu-list").addEventListener("click",()=>{$("siloMenu").open=false;setTimeout(()=>{const f=["ctForm","rcForm","tfForm"].map($).find(x=>x&&!x.hidden);if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},50)});
+document.addEventListener("click",e=>{const m=$("siloMenu");if(m&&m.open&&!m.contains(e.target))m.open=false});
+
+function renderRelatorio(){renderPesoInteg();renderLotesLista();renderZoo();renderFaz();
   const d=ultimaPesagem(),pr=projection();
   $("repSub").textContent=`${G.granja}, ${L.galpao}. Emitido em ${dateAt(S.idade)}, ${S.idade} dias de lote.`;
   $("repMeta").innerHTML=[["Linhagem",L.linhagem],["Alojamento",dateAt(0)],["Aves alojadas",nf(L.alojadas)],["Aves vivas",nf(vivas(S.idade))],["Mortalidade acumulada",nf(mortAte(S.idade))],["Aves eliminadas",nf(elimAte(S.idade))],["Ração consumida",nf(S.racaoTotal)+" kg"]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
@@ -1204,9 +1460,11 @@ function renderLancar(){
   if(ed){
     const d=S.dias[editDia];
     $("lancarTitle").textContent=`Editando o dia ${editDia+1} (${dateAt(editDia+1)})`;
-    $("editTxt").textContent="Corrija o que precisar e salve.";
+    $("editTxt").textContent="Corrija o que precisar e salve.";$("form").hidden=false;$("lancarFim").hidden=true;
   }else{
     $("lancarTitle").textContent=`Lançamento do dia ${S.idade+1} (${dateAt(S.idade+1)})`;
+    {const sd=idadeSaida(L),fimL=sd!=null&&S.idade>=sd;$("form").hidden=fimL;$("lancarFim").hidden=!fimL;
+     if(fimL){$("lancarTitle").textContent="Todos os dias do lote estão lançados";$("lancarFim").textContent=`As aves saíram em ${fmtData(L.saida.data)}, com ${sd} dias. Para corrigir um dia, toque em Editar na lista abaixo.`}}
         const hu=S.hidroUlt!=null?S.hidroUlt:S.hidroInicial;$("fAgua").placeholder=hu!=null?`última leitura: ${fmtM3(hu)}`:"ex.: 5006,44";
   }
   const n=S.dias.length,idx=[...Array(n).keys()].reverse(),mostrar=verTodosDias?idx:idx.slice(0,7);
@@ -1243,7 +1501,7 @@ function renderHist(){
   $("histFin").innerHTML=`<div class="tbl"><table><thead><tr><th>Lote</th><th>Integração</th><th>Cama</th><th>Gastos</th><th>Lucro</th><th>Lucro por ave</th><th>Custo por ave</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td>${r.lote} (${fmtData(r.abate)})</td><td>${brl(r.valor)}</td><td>${brl(r.cama||0)}</td><td>${brl(r.gastos)}</td><td class="${r.lucro<0?"neg":"pos"}">${brl(r.lucro)}</td><td class="${r.lucro<0?"neg":""}">${brl(r.lucro/r.alojadas)}</td><td>${brl(r.gastos/r.alojadas)}</td><td><button type="button" class="vbtn" data-lote="${r.lote}">Ver tudo</button></td></tr>`).join("")}</tbody></table></div><p class="sub" style="font-size:.85rem">Lucro = valor recebido da integração mais a venda de cama de frango do lote, menos os gastos lançados no lote. Valores por ave consideram as aves alojadas.</p>`;
 }
 let loteVolta="relatorio",loteNum=null,ltEdit=null;
-const detDe=r=>r.det||RECUP_DET[r.galpao+"|"+r.alojamento]||null;
+const detDe=r=>{if(r.arq&&r.arq.S){const a=r.arq.S;return {ini:+a.estoqueInicial||0,dias:a.dias||[],transf:a.transf||[],cortes:a.cortes||[],ajustes:a.ajustes||[],gastos:a.gastos||[],recup:!!r.arq.recup}}return r.det||RECUP_DET[r.galpao+"|"+r.alojamento]||null};
 function tkLoteHtml(r){
   const d=detDe(r);if(!d)return '<p class="sub">Os tickets deste lote não foram guardados (lote encerrado antes da versão que guarda os detalhes).</p>';
   const a0=new Date(r.alojamento+"T00:00:00"),dt=i=>{const x=new Date(a0);x.setDate(x.getDate()+i+1);return x};
@@ -1346,7 +1604,7 @@ function renderLoteDet(num){
     </form></div>`;
   return true;
 }
-function abreLote(num,de){loteNum=num;ltEdit=null;if(renderLoteDet(num)){loteVolta=de;showTab("lote")}}
+function abreLote(num,de){const gi=ARQ?null:cur;if(gi==null)return;const rod=fazRodadas(),ri=rod.findIndex(R=>R.lotes.some(r=>r.gi===gi&&r.lote===num));if(ri>=0)entrarArquivo(ri,gi)}
 $("histTec").addEventListener("click",e=>{const b=e.target.closest("[data-lote]");if(b)abreLote(+b.dataset.lote,"relatorio")});
 $("histFin").addEventListener("click",e=>{const b=e.target.closest("[data-lote]");if(b)abreLote(+b.dataset.lote,"financeiro")});
 $("loteVoltar").addEventListener("click",()=>showTab(loteVolta));
@@ -1521,7 +1779,7 @@ function renderCortes(){
     h+=`<div class="corte-box ${tipo==="falta"?"falta":""}"><h3>Ração cortada em ${fmt(c.ts)}</h3><div class="big">${big}</div><p>Consumo encerrado há ${hs<48?nf(hs,0)+" horas":nf(hs/24,1)+" dias"}. ${exp}${MOSTRA_POR&&c.por?` Registrado por ${esc(c.por)}.`:""}</p>
       <div class="cfg-actions"><button class="btn" type="button" data-rc="ajuste">Confirmar sobra</button><button class="sbtn" type="button" data-rc="volta">Voltar a ração</button><button class="sbtn danger" type="button" data-rc="del">Desfazer corte</button></div></div>`}
   if(hist.length)h+=`<div class="sub" style="margin:0 0 2px;font-weight:600">Cortes anteriores</div>`+hist.slice(0,4).map(x=>`<div class="ajrow"><div><b>${fmt(x.ts)} até ${fmt(x.volta)}</b><span>${nf((x.volta-x.ts)/36e5,1)} horas sem ração (abate parcial)</span></div><button type="button" class="sbtn danger" data-rcdel="${x.ts}">Excluir</button></div>`).join("");
-  box.innerHTML=h;$("rcAbrir").hidden=!!c||!$("rcForm").hidden;
+  box.innerHTML=h;$("rcAbrir").hidden=!!c||!$("rcForm").hidden||!!(L.saida&&L.saida.data);
 }
 let rcModo="corte";
 function abreRc(modo){if(bloqueado){toast(msgBloq());return}rcModo=modo;const agora=new Date();
@@ -1673,12 +1931,12 @@ function renderObs(){
   const itens=[];(S.dias||[]).forEach((d,i)=>{if(d.obs&&d.obs.trim())itens.push({dia:i+1,txt:d.obs.trim()})});
   $("repObs").innerHTML=itens.length?itens.map(x=>`<div class="oc"><p><b>Dia ${x.dia}, ${dateAt(x.dia)}:</b> "${esc(x.txt)}"</p><ul>${comentaObs(x.txt,x.dia).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")+'<p class="sub" style="font-size:.85rem">Comentários técnicos gerados pelo app a partir das observações e dos números do lote. Não substituem a avaliação do veterinário.</p>':'<p class="sub">Nenhuma observação lançada neste lote. Use o campo Observação no lançamento do dia para registrar o que viu no galpão: manejo, aparência do lote, tratamentos, visitas técnicas ou qualquer ocorrência.</p>';
 }
-const loteAtualNum=g=>((g.hist||[]).reduce((m,h)=>Math.max(m,h.lote||0),0))+1;
+const loteAtualNum=g=>g.arqRef?g.arqRef.lote:((g.hist||[]).reduce((m,h)=>Math.max(m,h.lote||0),0))+1;
 const camaDoLote=(g,n)=>(g.camas||[]).filter(c=>c.lote===n).reduce((a,c)=>a+c.kg*c.rpk,0);
 /* Ração do lote encerrado sempre pelo balanço: tickets (detalhes guardados) ± transferências − sobra */
 function normalizaLote(r){
-  const d=r.det||(typeof RECUP_DET!=="undefined"?RECUP_DET[r.galpao+"|"+r.alojamento]:null);if(!d)return false;
-  if(r.racaoTransf==null&&(!r.det||r.det.recup))return false;
+  const d=detDe(r);if(!d)return false;
+  if(r.racaoTransf==null&&d.recup)return false;
   const rec=(+d.ini||0)+(d.dias||[]).reduce((a,x)=>a+(+x.carga||0),0),tf=r.racaoTransf!=null?r.racaoTransf:(d.transf||[]).reduce((a,t)=>a+(+t.kg||0),0);
   const racao=Math.max(0,rec+tf-(+r.sobra||0)),kg=r.kg||r.aves*r.peso;
   r.racaoRecebida=rec;r.racaoTransf=tf;
@@ -1775,7 +2033,7 @@ const pesoEstimado=d=>{const u=ultimaPesagem();const p=S.pesos[u];if(!p)return p
 let peDiaAberto=false;
 function renderPesoEst(){
   const box=$("pesoEst");if(!box)return;
-  const u=ultimaPesagem(),hoje=idadeHoje(L),ab=idadeAbate(),ini=Math.max(u+1,1),fim=Math.max(ab,hoje+7,u+7);
+  const u=ultimaPesagem(),hoje=idadeHoje(L),ab=idadeAbate(),ini=Math.max(u+1,1),sdP=idadeSaida(L),fim=sdP!=null?Math.max(sdP,u+1):Math.max(ab,hoje+7,u+7);
   if(!S.pesos[u]){box.innerHTML="";return}
   const ratio=(S.pesos[u]/padraoExt(u)-1)*100,ph=pesoEstimado(hoje);
   const dataDe=d=>{const t=new Date(L.alojamento);t.setDate(t.getDate()+d);return t.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
@@ -1784,7 +2042,7 @@ function renderPesoEst(){
   let linhas="";for(let d=ini;d<=fim;d++){const e=pesoEstimado(d),pd=padraoExt(d),g=d>0?e-pesoEstimado(d-1):0;
     linhas+=`<tr${d===hoje?' style="font-weight:700;background:var(--surface)"':""}><td>${d}</td><td>${d===hoje?"hoje":d===ab?"abate":dataDe(d)}</td><td>${nf(e/1000,3)}</td><td>${nf(pd/1000,3)}</td><td>${nf(g)}</td></tr>`}
   box.innerHTML=`<div class="cn"><h3 style="margin:4px 0 6px">Peso estimado</h3>
-  <div class="kpis">${kpi(`Hoje, dia ${hoje}`,nf(ph/1000,3)+" kg",`padrão ${nf(padraoExt(hoje)/1000,3)} kg`)}${kpi(`No abate, dia ${ab}`,nf(pesoEstimado(ab)/1000,3)+" kg",`padrão ${nf(padraoExt(ab)/1000,3)} kg`)}${kpi("Base da estimativa",`${nf(S.pesos[u])} g aos ${u} dias`,`${ratio>=0?"+":""}${nf(ratio,1)}% do padrão${prox?`; próxima pesagem: dia ${prox}`:""}`)}</div>
+  <div class="kpis">${kpi(sdP!=null?`Na saída, dia ${hoje}`:`Hoje, dia ${hoje}`,nf(ph/1000,3)+" kg",`padrão ${nf(padraoExt(hoje)/1000,3)} kg`)}${sdP!=null?"":kpi(`No abate, dia ${ab}`,nf(pesoEstimado(ab)/1000,3)+" kg",`padrão ${nf(padraoExt(ab)/1000,3)} kg`)}${kpi("Base da estimativa",`${nf(S.pesos[u])} g aos ${u} dias`,`${ratio>=0?"+":""}${nf(ratio,1)}% do padrão${prox?`; próxima pesagem: dia ${prox}`:""}`)}</div>
   <button class="btn" type="button" id="peDiaBtn" style="width:100%;margin:8px 0 12px">${peDiaAberto?"Esconder peso estimado dia a dia":"Ver peso estimado dia a dia"}</button>
   <div id="peDia"${peDiaAberto?"":" hidden"}><div class="tbl"><table class="pe"><thead><tr><th>Dia</th><th>Data</th><th>Estimado</th><th>Padrão</th><th>Ganho</th></tr></thead><tbody>${linhas}</tbody></table></div>
   <p class="sub" style="font-size:.82rem">Peso em kg; ganho em gramas por dia. A estimativa segue a curva da ${esc(L.linhagem)} mantendo a diferença da última pesagem. A cada nova pesagem lançada, todas as previsões são corrigidas.</p></div></div>`;
@@ -1794,7 +2052,7 @@ function renderPesoEst(){
 function renderGalpaoSel(){
   $("galpaoSel").innerHTML=GALPOES.map((g,i)=>`<option value="${i}"${i===cur?" selected":""}>${g.L.galpao}</option>`).join("");
 }
-function renderAll(){renderGalpaoSel();renderHoje();renderRelatorio();renderLancar();renderFinanceiro();renderHist();renderTickets();renderFases();renderObs();renderCama();save()}
+function renderAll(){if(ARQ)sincronizaArquivo();renderArqBar();renderGalpaoSel();renderHoje();renderRelatorio();renderLancar();renderFinanceiro();renderHist();renderTickets();renderFases();renderObs();renderCama();save()}
 
 function showTab(tab){
   document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===tab));
@@ -1872,6 +2130,8 @@ $("encOpen").addEventListener("click",()=>{
   const g=GALPOES[cfgIdx];
   $("eData").value=isoDate(new Date());$("eAves").value=g.L.alojadas-g.S.mort.reduce((a,b)=>a+b,0)-(g.S.elim||[]).reduce((a,b)=>a+b,0);
   $("ePeso").value=g.L.pesoInteg&&g.L.pesoInteg.kg?g.L.pesoInteg.kg:"";if(g.L.pesoInteg&&g.L.pesoInteg.aves)$("eAves").value=g.L.pesoInteg.aves;if(g.L.pesoInteg&&g.L.pesoInteg.data)$("eData").value=g.L.pesoInteg.data;$("eSobra").value=Math.max(0,Math.round(estoqueAgoraDe(g).kg/10)*10);$("eValor").value="";
+  {const f=g.L.fechInteg,sa=g.L.saida;if(sa&&sa.data){$("eData").value=sa.data;if(sa.aves)$("eAves").value=sa.aves}
+   if(f){if(f.data)$("eData").value=f.data;if(f.aves)$("eAves").value=f.aves;if(f.peso)$("ePeso").value=f.peso;if(f.sobra!=null)$("eSobra").value=f.sobra;if(f.valor!=null)$("eValor").value=f.valor}}
   $("encForm").hidden=false;$("encOpen").hidden=true;encCama();if(GALPOES[cfgIdx]&&GALPOES[cfgIdx].L.abatePrev&&!$("eData").value)$("eData").value=GALPOES[cfgIdx].L.abatePrev;$("ePeso").focus();
 });
 function eRacTxt(){const g=GALPOES[cfgIdx];if(!g||!$("eRacTxt"))return;const b=balancoRacao(g,$("eSobra").value);
@@ -1905,10 +2165,10 @@ $("encForm").addEventListener("submit",e=>{
   });
   g.hist.push({lote:n,galpao:g.L.galpao,linhagem:g.L.linhagem,alojamento:isoDate(g.L.alojamento),abate:isoDate(ab),alojadas:g.L.alojadas,aves,idade,peso,racao,conv,viab,iep:iepF,gastos,valor,lucro,
     mortT,elimT,sobra,kg,racaoRecebida:bal.recebida,racaoTransf:bal.tf,gmd:(peso*1000-(g.S.pesos[0]||44))/idade,aguaT:aguaT||null,relAgua:racaoAg?aguaT/racaoAg:null,gastosCat,pesagens,peso0:g.S.pesos[0]||null,
-    det:{ini:+g.S.estoqueInicial||0,dias:JSON.parse(JSON.stringify(g.S.dias||[])),transf:transfDe(g.S).slice(),cortes:cortesDe(g.S).slice(),ajustes:(g.S.ajustes||[]).slice(),gastos:(g.S.gastos||[]).slice()}});
+    fechInteg:g.L.fechInteg||null,arq:{L:{...g.L,alojamento:isoDate(g.L.alojamento),saida:undefined,fechInteg:undefined,pesoInteg:undefined},S:JSON.parse(JSON.stringify(sMin(g.S))),SILO:{...g.SILO}}});
   const hUlt=g.S.hidroUlt!=null?g.S.hidroUlt:(g.S.hidroInicial!=null?g.S.hidroInicial:null);
   g.S={idade:0,pesos:{0:g.S.pesos[0]},racaoAt:{},racaoTotal:0,mort:[],consumos:[],estoque:0,gastos:[],dias:[],estoqueInicial:0,ajustes:[],hidroInicial:hUlt,agua:[],hidroUlt:hUlt};
-  delete g.L.abatePrev;delete g.L.abateFonte;delete g.L.corte;delete g.L.pesoInteg;
+  delete g.L.abatePrev;delete g.L.abateFonte;delete g.L.corte;delete g.L.pesoInteg;delete g.L.saida;delete g.L.fechInteg;
   g.L.alojamento=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
   useGalpao(cur);fillCfg(cfgIdx);renderAll();
   $("cfgEditing").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1973,7 +2233,7 @@ $("finList").addEventListener("click",e=>{
   if(bloqueado){toast(msgBloq());return}
   S.gastos=S.gastos.filter(g=>g.id!==+b.dataset.id);renderFinanceiro();toast("Gasto excluído");
 });
-$("printBtn").addEventListener("click",()=>{const n=(L.galpao||"galpao").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");gerarPDF($("tab-relatorio"),`relatorio-${n}-${isoD(new Date())}.pdf`,`${G.granja||"Granja"}: relatório do ${L.galpao}`,["#ticketsSec","#zooSec","#fazSec"])});
+$("printBtn").addEventListener("click",()=>{const n=(L.galpao||"galpao").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");gerarPDF($("relGalpao"),`relatorio-${n}-${isoD(new Date())}.pdf`,`${G.granja||"Granja"}: relatório do ${L.galpao}`,["#ticketsSec","#zooSec","#fazSec"])});
 let bloqueado=false;
 const msgBloq=()=>`Acesso vencido. Para renovar, fale com ${CLIENTE.contato}.`;
 let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),3200)}
@@ -2024,12 +2284,12 @@ function aplicaRemoto(js){
 function ouvir(){
   if(pararOuvir)pararOuvir();
   pararOuvir=onSnapshot(doc(FB.db,"agz_equipe","principal"),sn=>{
-    if(!sn.exists()||sn.metadata.hasPendingWrites)return;const js=sn.data().json;if(!js||js===lastJs||pend||voando>0||enviados.includes(js))return;
+    if(!sn.exists()||sn.metadata.hasPendingWrites)return;const js=sn.data().json;if(!js||js===lastJs||pend||voando>0||enviados.includes(js))return;if(ARQ){remotoPend=js;return}
     const ae=document.activeElement;if(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)){remotoPend=js;return}
     aplicaRemoto(js);
   },()=>{});
 }
-document.addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(remotoPend&&!(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))&&!pend&&voando===0){const js=remotoPend;remotoPend=null;if(js!==lastJs&&!enviados.includes(js))aplicaRemoto(js)}},400));
+document.addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(remotoPend&&!ARQ&&!(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))&&!pend&&voando===0){const js=remotoPend;remotoPend=null;if(js!==lastJs&&!enviados.includes(js))aplicaRemoto(js)}},400));
 async function carregarLicencas(){
   const snap=await getDocs(collection(FB.db,"agz_licencas"));
   const ls=[];snap.forEach(d=>ls.push({uid:d.id,...d.data()}));
