@@ -259,7 +259,17 @@ body.arq nav{border-bottom-color:var(--corn)}
 .cmp tr.dif td{background:color-mix(in srgb,var(--alert) 9%,transparent)}
 .cmp .dica{display:block;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.35;margin-top:2px}
 .ok-txt{color:var(--ok);font-weight:600}.al-txt{color:var(--alert);font-weight:600}
-body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,body.arq #encOpen,body.arq #encForm,body.arq .backup,body.arq #abateForm,body.arq #histFin,body.arq h2:has(+ #histFin){display:none!important}
+body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,body.arq #encOpen,body.arq #encForm,body.arq .backup,body.arq #abateForm,body.arq #histFin{display:none!important}
+#histFin,h2:has(+ #histFin){display:none!important}
+body.arq #relLotes{display:none!important}
+.lotes-tit{margin-top:34px;padding-top:18px;border-top:3px solid var(--ink)}
+.lote-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.lote-card summary::-webkit-details-marker{display:none}
+.lote-card summary::after{content:"Abrir ▾";font:600 .85rem var(--sans);color:var(--muted);grid-row:1/3;grid-column:2}
+.lote-card[open] summary::after{content:"Fechar ▴"}
+.lote-card summary p{margin:0}
+.lote-in{margin-top:12px;display:grid;gap:12px}
+.lote-res{font-size:.84rem}
 .splash-img{width:min(100vw,56.25vh)!important;height:auto;max-height:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important}
 .splash{background:linear-gradient(180deg,#0c57bd 0 50%,#5f8611 50% 100%)!important}
 .splash-msg{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.7);font-weight:600}
@@ -522,7 +532,7 @@ body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,bod
       <button class="btn ghost" type="button" id="exportBtn" hidden>Salvar cópia dos dados</button>
       <label class="btn ghost file-btn">Restaurar uma cópia<input type="file" id="importInput" accept=".json,application/json"></label>
     </div>
-    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 29/10/2026 (nova organização)</p>
+    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 03/11/2026 (lotes anteriores)</p>
     <p class="sub" id="acessoInfo" style="margin-top:18px"></p>
     <div id="adminPanel" hidden>
       <h2>Usuários do app</h2>
@@ -545,7 +555,7 @@ body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,bod
   </section>
 
   <section id="tab-relatorio" hidden>
-    <div class="subnav no-print" role="tablist" id="relNav"><button type="button" data-rel="galpao" aria-selected="true">Galpão</button><button type="button" data-rel="fazenda" aria-selected="false">Fazenda</button><button type="button" data-rel="lotes" aria-selected="false">Lotes anteriores</button></div>
+    <div class="subnav no-print" role="tablist" id="relNav"><button type="button" data-rel="galpao" aria-selected="true">Galpão</button><button type="button" data-rel="fazenda" aria-selected="false">Fazenda</button></div>
     <div id="relGalpao">
     <div class="report-head">
       <div><h2>Relatório de desempenho</h2><div class="sub" id="repSub" style="margin:0"></div></div>
@@ -585,13 +595,6 @@ body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,bod
       <div class="cfg-actions no-print" style="margin-bottom:14px"><button class="btn ghost" type="button" id="zooPdf">Gerar PDF do resumo</button></div>
       <div id="zooRel"></div>
     </div>
-    <div id="fazSec">
-      <h2>Relatório geral da fazenda</h2>
-      <p class="sub" style="margin-top:-4px">Lotes encerrados de todos os galpões: resultados, ração, tickets, transferências, mortalidade, financeiro e observações.</p>
-      <div class="no-print abate-box" style="margin-bottom:12px"><label>Lotes abatidos em<select id="fazPer"></select></label>
-        <div class="cfg-actions"><button class="btn" type="button" id="fazPdf">Gerar PDF do relatório geral</button><button class="btn ghost" type="button" id="fazCsv">Baixar planilha dos tickets</button></div></div>
-      <div id="fazRel"></div>
-    </div>
     <div id="ticketsSec">
       <div id="tkCab"><h2 style="margin:0" id="tkCabTit"></h2><p class="sub" style="margin:2px 0 0" id="tkCabSub"></p></div>
       <h2>Tickets de ração da granja</h2>
@@ -600,10 +603,15 @@ body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,bod
       <div id="ticketsRel"></div>
     </div>
     </div>
-    <div id="relLotes" hidden>
-      <h2 style="margin-top:4px">Lotes anteriores</h2>
-      <p class="sub" style="margin-top:-4px">Toque no galpão para abrir o app inteiro naquele lote: dia a dia, pesos, tickets, silo, relatórios e fechamento. Tudo pode ser corrigido lá.</p>
+    <div id="relLotes" class="no-print">
+      <h2 class="lotes-tit">Lotes anteriores</h2>
+      <p class="sub" style="margin-top:-4px">Toque no lote para ver os galpões. Tocando no galpão, o app inteiro abre naquele lote.</p>
       <div id="lotesLista"></div>
+    </div>
+    <div id="fazSec" hidden>
+      <h2>Relatório geral do lote</h2>
+      <select id="fazPer" hidden></select><button type="button" id="fazPdf" hidden></button><button type="button" id="fazCsv" hidden></button>
+      <div id="fazRel"></div>
     </div>
     <p class="foot">AgroZeca, acompanhamento de lotes de frango de corte. Projeções baseadas no ritmo real do lote e na curva padrão da linhagem; servem de apoio e não substituem a avaliação técnica no galpão.</p>
   </section>
@@ -1203,8 +1211,8 @@ function renderFaz(){
   <h3>Aves</h3>
   ${T(["Galpão","Alojadas","Mortas","Elimin.","Carregadas"],ls.map(r=>`<tr><td>${esc(r.galpao)}</td><td>${nf(r.alojadas)}</td><td>${r.mortT!=null?nf(r.mortT):"–"}<small>${r.mortT!=null?nf(r.mortT/r.alojadas*100,2)+"%":""}</small></td><td>${r.elimT!=null?nf(r.elimT):"–"}</td><td>${nf(r.aves)}</td></tr>`).join("")+tot(["Fazenda",nf(aloj),nf(mort)+`<small>${nf(mort/aloj*100,2)}%</small>`,nf(elim),nf(aves)]))}
   <h3>Ração</h3>
-  ${T(["Galpão","Recebida","Transf.","Sobra","Consumida"],ls.map(r=>{const a=rec(r),b=tf(r);return `<tr><td>${esc(r.galpao)}</td><td>${a!=null?nf(a):"–"}</td><td>${b?(b>0?"+":"−")+nf(Math.abs(b)):"–"}</td><td>${nf(r.sobra||0)}</td><td>${nf(Math.round(r.racao))}</td></tr>`}).join("")+tot(["Fazenda",recT!=null?nf(recT):"–",tfT?(tfT>0?"+":"−")+nf(Math.abs(tfT)):"0",nf(sobT),nf(Math.round(rac))]))}
-  <p class="sub" style="font-size:.85rem;margin-top:-8px">Em kg. Recebida = tickets + carga do alojamento. Consumida = recebida ± transferências − sobra recolhida. As transferências se anulam entre os galpões.</p>
+  ${T(["Galpão","Recebida","Transf.","Devolvida","Consumida"],ls.map(r=>{const a=rec(r),b=tf(r);return `<tr><td>${esc(r.galpao)}</td><td>${a!=null?nf(a):"–"}</td><td>${b?(b>0?"+":"−")+nf(Math.abs(b)):"–"}</td><td>${nf(r.sobra||0)}</td><td>${nf(Math.round(r.racao))}</td></tr>`}).join("")+tot(["Fazenda",recT!=null?nf(recT):"–",tfT?(tfT>0?"+":"−")+nf(Math.abs(tfT)):"0",nf(sobT),nf(Math.round(rac))]))}
+  <p class="sub" style="font-size:.85rem;margin-top:-8px">Em kg. Recebida = tickets + carga do alojamento. Devolvida = ração recolhida pela integradora. Consumida = recebida ± transferências − devolvida. As transferências se anulam entre os galpões. Ração líquida da fazenda: ${recT!=null?nf(recT-sobT):"–"} kg.</p>
   <h3>Financeiro</h3>
   ${T(["Galpão","Integração","Cama","Gastos","Lucro"],ls.map(r=>`<tr><td>${esc(r.galpao)}</td><td>${brl(r.valor||0)}</td><td>${brl(r.cama||0)}</td><td>${brl(r.gastos||0)}</td><td class="${r.lucro<0?"neg":"pos"}">${brl(r.lucro||0)}</td></tr>`).join("")+tot(["Fazenda",brl(val),brl(cama),brl(gas),brl(luc)]))}
   <p class="sub" style="font-size:.85rem;margin-top:-8px">Lucro por ave alojada: ${brl(luc/aloj)}. Lucro por kg de frango: ${brl(luc/kg)}.</p>
@@ -1212,7 +1220,7 @@ function renderFaz(){
   ${ls.some(r=>r.det&&r.det.recup)?`<p class="sub" style="font-size:.85rem">Tickets e observações de ${ls.filter(r=>r.det&&r.det.recup).map(r=>esc(r.galpao)).join(", ")} recuperados da cópia dos dados de 14/10/2026; observações lançadas depois dessa data não aparecem.</p>`:""}
   ${semDet.length?`<p class="sub" style="font-size:.85rem">Os tickets de ${semDet.join(", ")} não aparecem porque esses lotes foram encerrados antes desta versão do app, que ainda não guardava os detalhes no encerramento.</p>`:""}
   ${grupos.length?`<div class="tbl"><table class="tkl"><thead><tr><th>Ticket</th><th>Kg</th><th>Data</th><th>Galpão</th></tr></thead><tbody>${grupos.map(gr=>`<tr><td>${gr.tk?esc(gr.tk):`– <small style="color:var(--muted)">(${gr.obs})</small>`}${gr.fase?`<br><small style="color:var(--muted)">${esc(gr.fase)}</small>`:""}</td><td>${nf(gr.kg)}</td><td>${[...new Set(gr.datas.map(x=>x.toLocaleDateString("pt-BR")))].join("<br>")}</td><td>${gr.partes.length>1?gr.partes.map(p=>`<span style="white-space:nowrap">${esc(p.g)}: ${nf(p.kg)}</span>`).join("<br>"):esc(gr.partes[0].g)}</td></tr>`).join("")}
-   <tr class="tot" style="font-weight:700"><td>Total</td><td>${nf(sm(grupos,x=>x.kg))}</td><td></td><td></td></tr></tbody></table></div>
+   <tr class="tot" style="font-weight:700"><td>Total recebido</td><td>${nf(sm(grupos,x=>x.kg))}</td><td></td><td></td></tr>${sobT?`<tr><td>Devolvida (recolhida)</td><td>−${nf(sobT)}</td><td></td><td>${ls.filter(r=>r.sobra).map(r=>`${esc(r.galpao)}: ${nf(r.sobra)}`).join("<br>")}</td></tr><tr class="tot" style="font-weight:700"><td>Líquida</td><td>${nf(sm(grupos,x=>x.kg)-sobT)}</td><td></td><td></td></tr>`:""}</tbody></table></div>
    <p class="sub" style="font-size:.85rem">Por fase: ${Object.entries(fas).map(([k,v])=>`${esc(k)} ${nf(v)} kg`).join(" · ")}. Ticket dividido entre galpões aparece uma vez.</p>`:""}
   ${trs.length?`<h3>Transferências de ração</h3>${T(["Data","De","Para","Kg"],trs.map(t=>`<tr><td>${fdh(t.ts)}</td><td>${esc(t.de)}</td><td>${esc(t.para)}</td><td>${nf(t.kg)}</td></tr>`).join(""))}`:""}
   ${cts.length?`<h3>Corte da ração para o abate</h3>${T(["Galpão","Corte","Volta"],cts.map(c=>`<tr><td>${esc(c.g)}</td><td>${fdh(c.ts)}</td><td>${c.volta?fdh(c.volta):"–"}</td></tr>`).join(""))}`:""}
@@ -1220,7 +1228,7 @@ function renderFaz(){
 }
 $("fazPer").addEventListener("change",e=>{fazSel=+e.target.value||0;renderFaz()});
 $("fazPdf").addEventListener("click",()=>{const R=window.__faz&&window.__faz.R;if(!R)return;const n=(G.granja||"granja").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
-  const hh=new Date();gerarPDF($("fazSec"),`relatorio-geral-${n}-${isoD(new Date(R.fim))}-gerado-${String(hh.getHours()).padStart(2,"0")}h${String(hh.getMinutes()).padStart(2,"0")}.pdf`,`${G.granja||"Fazenda"}: relatório geral dos lotes`,["#fazCab"])});
+  const hh=new Date();gerarPDF($("fazSec"),`relatorio-lote-${n}-${isoD(new Date(R.fim))}-gerado-${String(hh.getHours()).padStart(2,"0")}h${String(hh.getMinutes()).padStart(2,"0")}.pdf`,`${G.granja||"Fazenda"}: relatório geral dos lotes`,["#fazCab"])});
 $("fazCsv").addEventListener("click",()=>{const f=window.__faz;if(!f)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`;
   const rows=[["Ticket","Fase","Data","Galpão","Kg"]];f.grupos.forEach(gr=>gr.partes.forEach((p,i)=>rows.push([gr.tk||gr.obs,gr.fase||"",gr.datas[Math.min(i,gr.datas.length-1)].toLocaleDateString("pt-BR"),p.g,String(p.kg).replace(".",",")])));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`tickets-lotes-encerrados-${isoD(new Date(f.R.fim))}.csv`;a.click()});
@@ -1326,7 +1334,7 @@ $("piBox").addEventListener("submit",e=>{
 
 /* ----- Relatório: sub-abas ----- */
 let relAtual="galpao";
-function relTab(t){relAtual=t;document.querySelectorAll("#relNav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.rel===t));$("relGalpao").hidden=t!=="galpao";$("relFazenda").hidden=t!=="fazenda";$("relLotes").hidden=t!=="lotes";}
+function relTab(t){relAtual=t;document.querySelectorAll("#relNav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.rel===t));$("relGalpao").hidden=t!=="galpao";$("relFazenda").hidden=t!=="fazenda";}
 document.querySelectorAll("#relNav button").forEach(b=>b.addEventListener("click",()=>{relTab(b.dataset.rel);window.scrollTo({top:0})}));
 
 /* ----- Lotes anteriores: abre o app inteiro no lote ----- */
@@ -1337,10 +1345,22 @@ function renderLotesLista(){
   box.innerHTML=rod.map((R,ri)=>{const al=R.lotes.map(r=>parseD(r.alojamento).getTime()),ini=Math.min(...al);
     const aves=R.lotes.reduce((a,r)=>a+(r.aves||0),0),kg=R.lotes.reduce((a,r)=>a+(r.kg||r.aves*r.peso||0),0),rac=R.lotes.reduce((a,r)=>a+(r.racao||0),0);
     const ab=ARQ?ARQ.R&&ARQ.R.ini===R.ini:false;
-    return `<div class="lote-card"${ab?' style="border-color:var(--corn)"':""}><h3>Lote de ${fd(ini).slice(0,5)} a ${fd(R.fim)}</h3><p>${R.lotes.length} ${R.lotes.length===1?"galpão":"galpões"} · ${nf(aves)} aves · conversão ${kg?nf(rac/kg,3):"–"}${ab?" · aberto agora":""}</p>
-      <div class="lote-gs">${R.lotes.slice().sort((a,b)=>a.galpao.localeCompare(b.galpao,"pt",{numeric:true})).map(r=>`<button type="button" data-ri="${ri}" data-gi="${r.gi}">${esc(r.galpao)}<small>abate ${fmtData(r.abate).slice(0,5)} · CA ${r.conv?nf(r.conv,3):"–"}</small></button>`).join("")}</div></div>`}).join("");
+    const num=rod.length-ri,iep=R.lotes.reduce((a,r)=>a+(r.iep||0)*(r.aves||0),0)/Math.max(1,aves),luc=R.lotes.reduce((a,r)=>a+(r.lucro||0),0);
+    return `<details class="lote-card"${loteAberto===R.ini?" open":""} data-ini="${R.ini}"><summary><h3>Lote ${num} · ${fd(ini).slice(0,5)} a ${fd(R.fim)}</h3><p>${R.lotes.length} ${R.lotes.length===1?"galpão":"galpões"} · ${nf(aves)} aves · conversão ${kg?nf(rac/kg,3):"–"}</p></summary>
+      <div class="lote-in"><div class="kpis" style="margin:0">${[["Aves carregadas",nf(aves)],["Peso médio",kg&&aves?nf(kg/aves,3)+" kg":"–"],["Conversão",kg?nf(rac/kg,3):"–"],["IEP médio",iep?nf(iep):"–"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+      <p class="sub" style="margin:0">Escolha o galpão para abrir o app inteiro naquele lote:</p>
+      <div class="lote-gs">${R.lotes.slice().sort((a,b)=>a.galpao.localeCompare(b.galpao,"pt",{numeric:true})).map(r=>`<button type="button" data-ri="${ri}" data-gi="${r.gi}">${esc(r.galpao)}<small>abate ${fmtData(r.abate).slice(0,5)} · CA ${r.conv?nf(r.conv,3):"–"}</small></button>`).join("")}</div>
+      <div class="cfg-actions"><button class="btn ghost" type="button" data-fazpdf="${ri}">Relatório geral do lote (PDF)</button><button class="btn ghost" type="button" data-fazcsv="${ri}">Planilha dos tickets</button></div></div></details>`}).join("");
 }
-$("lotesLista").addEventListener("click",e=>{const b=e.target.closest("[data-ri]");if(b)entrarArquivo(+b.dataset.ri,+b.dataset.gi)});
+let loteAberto=null;
+$("lotesLista").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("lote-card")){if(d.open)loteAberto=+d.dataset.ini;else if(loteAberto===+d.dataset.ini)loteAberto=null}},true);
+$("lotesLista").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ri]");if(b){entrarArquivo(+b.dataset.ri,+b.dataset.gi);return}
+  const p=e.target.closest("[data-fazpdf],[data-fazcsv]");if(!p)return;
+  fazSel=+(p.dataset.fazpdf??p.dataset.fazcsv);renderFaz();
+  if(p.dataset.fazcsv!=null){$("fazCsv").click();return}
+  $("fazSec").hidden=false;try{$("fazPdf").click()}finally{$("fazSec").hidden=true}
+});
 function galpaoDoLote(h,gReal){
   if(!h.arq){
     const d=detDe({...h,galpao:h.galpao||gReal.L.galpao})||{ini:0,dias:[]};
@@ -1400,7 +1420,7 @@ function sairArquivo(silencioso){
   if(!ARQ)return;sincronizaArquivo();const c=ARQ.curReal;
   GALPOES.splice(0,GALPOES.length,...ARQ.real);ARQ=null;document.body.classList.remove("arq");
   editDia=null;fechEdit=false;useGalpao(Math.min(c,GALPOES.length-1));
-  if(silencioso)return;renderAll();showTab("relatorio");relTab("lotes");
+  if(silencioso)return;renderAll();showTab("relatorio");relTab("galpao");setTimeout(()=>$("relLotes").scrollIntoView({block:"start"}),50);
 }
 function renderArqBar(){
   const b=$("arqBar");if(!b)return;b.hidden=!ARQ;if(!ARQ)return;
