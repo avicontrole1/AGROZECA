@@ -262,6 +262,7 @@ body.arq nav{border-bottom-color:var(--corn)}
 body.arq #addGalpao,body.arq [data-del],body.arq #encTitle,body.arq #encInfo,body.arq #encOpen,body.arq #encForm,body.arq .backup,body.arq #abateForm,body.arq #histFin{display:none!important}
 #histFin,h2:has(+ #histFin){display:none!important}
 body.arq #relLotes,body.arq #prevSec{display:none!important}
+.racg th:nth-child(2),.racg td:nth-child(2){text-align:left}.racg td:nth-child(3){white-space:nowrap}
 #prevSec{margin-bottom:34px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .pv-chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px 4px;margin:4px 0 12px}
 .pv-chart svg{display:block;width:100%;height:auto}
@@ -552,7 +553,7 @@ body.arq #relLotes,body.arq #prevSec{display:none!important}
       <button class="btn ghost" type="button" id="exportBtn" hidden>Salvar cópia dos dados</button>
       <label class="btn ghost file-btn">Restaurar uma cópia<input type="file" id="importInput" accept=".json,application/json"></label>
     </div>
-    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 17/12/2026 (peso da saída)</p>
+    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 17/12/2026 (ração do galpão)</p>
     <p class="sub" id="acessoInfo" style="margin-top:18px"></p>
     <div id="adminPanel" hidden>
       <h2>Usuários do app</h2>
@@ -605,6 +606,8 @@ body.arq #relLotes,body.arq #prevSec{display:none!important}
     <p id="repConc"></p>
     <h3 id="fechTit">Fechamento da integradora</h3>
     <div class="pi-box" id="piBox"></div>
+    <h3 id="racGalTit">Ração do galpão: tickets e transferências</h3>
+    <div id="racGal"></div>
     <div id="histTec" hidden></div>
     </div>
     <div id="relFazenda" hidden>
@@ -1548,7 +1551,27 @@ $("arqSair").addEventListener("click",()=>sairArquivo());
 document.querySelector("#siloMenu .menu-list").addEventListener("click",()=>{$("siloMenu").open=false;setTimeout(()=>{const f=["ctForm","rcForm","tfForm"].map($).find(x=>x&&!x.hidden);if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},50)});
 document.addEventListener("click",e=>{const m=$("siloMenu");if(m&&m.open&&!m.contains(e.target))m.open=false});
 
-function renderRelatorio(){renderPesoInteg();renderLotesLista();renderZoo();renderFaz();
+/* ----- toda a ração do galpão no lote: tickets, transferências e devolução ----- */
+function renderRacGal(){
+  const box=$("racGal");if(!box)return;
+  const a0=new Date(L.alojamento);a0.setHours(0,0,0,0);const dD=i=>{const x=new Date(a0);x.setDate(x.getDate()+i+1);return x};
+  const fdt=t=>new Date(t).toLocaleDateString("pt-BR"),L0=[];
+  if(+S.estoqueInicial>0)L0.push({t:a0.getTime(),tipo:"Alojamento",det:"carga do alojamento",kg:+S.estoqueInicial,cls:""});
+  (S.dias||[]).forEach((d,i)=>{if(+d.carga>0)L0.push({t:dD(i).getTime(),tipo:"Ticket",det:`${d.ticket?"nº "+esc(d.ticket):"sem número"}${d.fase?" · "+esc(d.fase):""}`,kg:+d.carga,cls:"",dia:i+1})});
+  transfDe(S).forEach(x=>L0.push({t:x.ts,tipo:x.kg<0?"Transferência saiu":"Transferência entrou",det:`${x.kg<0?"para o":"vindo do"} ${esc(x.outro||"?")}${MOSTRA_POR&&x.por?` · por ${esc(x.por)}`:""}`,kg:+x.kg,cls:x.kg<0?"neg":"pos",hora:true}));
+  const f=L.fechInteg;if(f&&f.sobra>0)L0.push({t:f.data?parseD(f.data).getTime():Date.now(),tipo:"Devolvida",det:"recolhida pela integradora",kg:-f.sobra,cls:"neg"});
+  L0.sort((a,b)=>a.t-b.t);
+  if(!L0.length){box.innerHTML='<p class="sub">Nenhuma ração lançada neste lote ainda.</p>';return}
+  const sm=fn=>L0.filter(fn).reduce((a,x)=>a+x.kg,0),rec=sm(x=>x.tipo==="Ticket"||x.tipo==="Alojamento"),tin=sm(x=>x.tipo==="Transferência entrou"),tout=sm(x=>x.tipo==="Transferência saiu"),dev=sm(x=>x.tipo==="Devolvida");
+  const liq=rec+tin+tout+dev,silo=Math.max(0,estoqueAgora().kg),cons=Math.max(0,liq-(f&&f.sobra>0?0:silo));
+  const nTk=L0.filter(x=>x.tipo==="Ticket").length;
+  box.innerHTML=`<div class="kpis" style="margin:0 0 10px">${[["Recebida (tickets)",nf(rec)+" kg",`${nTk} ${nTk===1?"ticket":"tickets"}${+S.estoqueInicial>0?" + alojamento":""}`],["Transferências",(tin+tout>0?"+":tin+tout<0?"−":"")+nf(Math.abs(tin+tout))+" kg",`entrou ${nf(tin)} · saiu ${nf(Math.abs(tout))}`],[f&&f.sobra>0?"Devolvida":"Silo agora",f&&f.sobra>0?nf(Math.abs(dev))+" kg":nf(Math.round(silo/10)*10)+" kg",f&&f.sobra>0?"recolhida pela integradora":"estimado"],["Consumida",nf(Math.round(cons/10)*10)+" kg",f&&f.sobra>0?"recebida ± transf. − devolvida":"recebida ± transf. − silo"]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("")}</div>
+  <div class="tbl"><table class="tkl racg"><thead><tr><th>Data</th><th>Movimento</th><th>Kg</th></tr></thead><tbody>
+  ${L0.map(x=>`<tr><td>${x.hora?fmtDM(x.t):fdt(x.t)}${x.dia?`<small style="display:block;color:var(--muted)">dia ${x.dia}</small>`:""}</td><td><b>${x.tipo}</b><small style="display:block;color:var(--muted)">${x.det}</small></td><td class="${x.cls}">${x.kg>0&&x.cls?"+":x.kg<0?"−":""}${nf(Math.abs(x.kg))}</td></tr>`).join("")}
+  <tr class="tot" style="font-weight:700"><td>Total</td><td>líquido no galpão</td><td>${nf(liq)}</td></tr></tbody></table></div>
+  <p class="sub" style="font-size:.84rem">Transferências não entram nos tickets: saem de um galpão e entram no outro, e aparecem nos dois. Para lançar uma nova, use a aba Hoje → Silo → Mais ações → Transferir ração.</p>`;
+}
+function renderRelatorio(){renderPesoInteg();renderRacGal();renderLotesLista();renderZoo();renderFaz();
   const d=ultimaPesagem(),pr=projection();
   $("repSub").textContent=`${G.granja}, ${L.galpao}. Emitido em ${dateAt(S.idade)}, ${S.idade} dias de lote.`;
   $("repMeta").innerHTML=[["Linhagem",L.linhagem],["Alojamento",dateAt(0)],["Aves alojadas",nf(L.alojadas)],["Aves vivas",nf(vivas(S.idade))],["Mortalidade acumulada",nf(mortAte(S.idade))],["Aves eliminadas",nf(elimAte(S.idade))],["Ração consumida",nf(S.racaoTotal)+" kg"]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
