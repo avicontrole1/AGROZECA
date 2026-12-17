@@ -552,7 +552,7 @@ body.arq #relLotes,body.arq #prevSec{display:none!important}
       <button class="btn ghost" type="button" id="exportBtn" hidden>Salvar cópia dos dados</button>
       <label class="btn ghost file-btn">Restaurar uma cópia<input type="file" id="importInput" accept=".json,application/json"></label>
     </div>
-    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 11/12/2026 (previsão de saída)</p>
+    <p class="sub" style="font-size:.78rem;margin:8px 0 0">Versão do app: 17/12/2026 (peso da saída)</p>
     <p class="sub" id="acessoInfo" style="margin-top:18px"></p>
     <div id="adminPanel" hidden>
       <h2>Usuários do app</h2>
@@ -984,7 +984,7 @@ function renderHoje(){
   $("stats").innerHTML=[
     k("Idade",`${ih} dias`,L.saida&&L.saida.data?`saída ${fmtData(L.saida.data).slice(0,5)}`:`alojado ${L.alojamento.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}`),
     k("Aves vivas",nf(vv),`viabilidade ${nf(vv/L.alojadas*100,2)}%`),
-    k(fi&&fi.peso?"Peso de saída":"Peso estimado",fi&&fi.peso?nf(fi.peso,3)+" kg":(S.pesos[d]?nf(pesoEstimado(ih)/1000,3)+" kg":"–"),fi&&fi.peso?"informado pela integradora":d?`pesagem ${nf(S.pesos[d])} g aos ${d}d`:"pela curva da linhagem"),
+    k(fi&&fi.peso||(L.saida&&L.saida.peso)?"Peso de saída":"Peso estimado",fi&&fi.peso?nf(fi.peso,3)+" kg":L.saida&&L.saida.peso?nf(L.saida.peso,3)+" kg":(S.pesos[d]?nf(pesoEstimado(ih)/1000,3)+" kg":"–"),fi&&fi.peso?"informado pela integradora":L.saida&&L.saida.peso?"nosso, aguardando integradora":d?`pesagem ${nf(S.pesos[d])} g aos ${d}d`:"pela curva da linhagem"),
     k("Conversão",c?nf(c,3):"–",d?`aos ${d} dias`:"após a 1ª pesagem"),
     k("Silo",nf(Math.round(eA/10)*10)+" kg",L.saida&&L.saida.data?"no dia da saída":corteAtivo(S)?"ração cortada":"estimado agora"),
     k("Ração por dia",nf(consumoMedio())+" kg","média de 7 dias")
@@ -1151,11 +1151,11 @@ function zooDe(g){
   /* indicadores zootécnicos do lote atual de um galpão, na base mais confiável disponível */
   const S2=g.S,L2=g.L,al=L2.alojadas||0,n=S2.idade||0;if(!n||!al)return null;
   const perd=d=>(S2.mort||[]).slice(0,d).reduce((a,b)=>a+(b||0),0)+(S2.elim||[]).slice(0,d).reduce((a,b)=>a+(b||0),0);
-  const p0=(S2.pesos||{})[0]||44,pi=L2.pesoInteg;let r;
+  const p0=(S2.pesos||{})[0]||44,piI=L2.pesoInteg&&L2.pesoInteg.kg>0?L2.pesoInteg:null,piS=!piI&&L2.saida&&L2.saida.peso?{kg:L2.saida.peso,data:L2.saida.data,aves:L2.saida.aves}:null,pi=piI||piS;let r;
   if(pi&&pi.kg>0){const a0=new Date(L2.alojamento);a0.setHours(0,0,0,0);
     let idade=pi.data?Math.round((new Date(pi.data+"T00:00:00")-a0)/864e5):(L2.abatePrev?Math.round((new Date(L2.abatePrev+"T00:00:00")-a0)/864e5):idadeHoje(L2));idade=Math.max(1,idade);
     const viv=pi.aves>0?pi.aves:al-perd(n),peso=pi.kg*1000,rac=balancoRacao(g,Math.max(0,estoqueAgoraDe(g).kg)).cons;
-    r={idade,viv,peso,rac,base:"integradora"}}
+    r={idade,viv,peso,rac,base:piS?"saída":"integradora"}}
   else{const ks=Object.keys(S2.pesos||{}).map(Number).filter(d=>d>0&&d<=n).sort((a,b)=>a-b),d=ks[ks.length-1];
     if(!d)return {g:L2.galpao,idade:n,viv:al-perd(n),viab:(al-perd(n))/al*100,sem:true};
     r={idade:d,viv:al-perd(d),peso:S2.pesos[d],rac:(S2.racaoAt||{})[d]||0,base:"pesagem"}}
@@ -1169,13 +1169,15 @@ function prevDe(i){
     const g=GALPOES[i],pa=pesoAges().filter(d=>d>0);if(!pa.length||S.idade<7)return {g:L.galpao,sem:true,idade:idadeHoje(L)};
     const P=projection(),A=P.A,a0=new Date(L.alojamento);a0.setHours(0,0,0,0);
     const abate=L.abatePrev?parseD(L.abatePrev):new Date(a0.getTime()+A*864e5);
+    const fiP=L.fechInteg&&L.fechInteg.peso?{kg:L.fechInteg.peso,aves:L.fechInteg.aves,fonte:"integradora"}:L.saida&&L.saida.peso?{kg:L.saida.peso,aves:L.saida.aves,fonte:"saída"}:null;
+    if(fiP){P.pesoA=fiP.kg*1000;if(fiP.aves){P.vivA=fiP.aves;P.viabA=fiP.aves/L.alojadas*100}P.convA=P.racaoA/(P.vivA*P.pesoA/1000)}
     const pesoA=P.pesoA,kg=P.vivA*pesoA/1000,iepA=P.viabA*(pesoA/1000)/(A*P.convA)*100,gmdA=(pesoA-(S.pesos[0]||44))/A;
     let tC,corteEst=false;if(L.corte&&L.corte.data){tC=new Date(L.corte.data+"T"+(L.corte.hora||"12:00")+":00").getTime()}else{tC=abate.getTime()-12*36e5;corteEst=true}
     const agora=Date.now(),silo=Math.max(0,estoqueAgora().kg),need=tC>agora?consumoPrevisto(g,agora,tC):0,falta=Math.max(0,need-silo);
     const cg=(S.dias||[]).map(d=>+d.carga||0).filter(v=>v>0),carga=cg.length?cg.reduce((a,b)=>a+b,0)/cg.length:14000;
     const h=(g.hist||[]).slice().sort((a,b)=>b.lote-a.lote)[0]||null,m3=(S.mort||[]).slice(-3).map((v,k)=>v+((S.elim||[]).slice(-3)[k]||0));
     return {g:L.galpao,lin:L.linhagem,aloj:L.alojadas,alojD:L.alojamento,abate,abateLanc:!!L.abatePrev,fonte:L.abateFonte,A,idade:S.idade,pesoA,vivA:P.vivA,viabA:P.viabA,convA:P.convA,racaoA:P.racaoA,kg,iep:iepA,gmd:gmdA,
-      mortDia:P.mortDia,m3,pesos:pa.map(d=>[d,S.pesos[d]]),u:pa[pa.length-1],tC,corteEst,silo,need,falta,carga,h};
+      mortDia:P.mortDia,m3,pesos:pa.map(d=>[d,S.pesos[d]]),u:pa[pa.length-1],tC,corteEst,silo,need,falta,carga,h,real:fiP?fiP.fonte:null};
   }finally{useGalpao(c0)}
 }
 function renderPrev(){
@@ -1207,7 +1209,8 @@ function renderPrev(){
     if(ma>1.5)t.push(`mortalidade de ~${nf(x.mortDia)} aves/dia na última semana (últimos dias: ${x.m3.join(", ")})`);
     if(x.convA>1.65)t.push(`conversão prevista alta (${nf(x.convA,3)})`);
     if(x.pesoA<2900)t.push(`peso previsto abaixo de 2,9 kg no abate`);
-    if(x.idade-x.u>=8)t.push(`última pesagem aos ${x.u} dias: pesar de novo deixa a previsão mais precisa`);
+    if(x.real)t.push(x.real==="integradora"?"já saiu, com o peso da integradora":"já saiu, com o peso que deu no carregamento; falta o peso da integradora");
+    else if(x.idade-x.u>=8)t.push(`última pesagem aos ${x.u} dias: pesar de novo deixa a previsão mais precisa`);
     if(!x.abateLanc)t.push("data de abate não lançada; usando a idade padrão");
     return t.length?[t.some(()=>ma>1.5)?"alert":"",t.join("; ").replace(/^./,c=>c.toUpperCase())+"."]:["ok",`Lote dentro do esperado: GMD de ${nf(x.gmd,1)} g/dia e viabilidade de ${nf(x.viabA,1)}%.`]};
   const R=V.slice().sort((a,b)=>b.iep-a.iep);
@@ -1227,12 +1230,12 @@ function renderPrev(){
   <p class="sub no-print" style="font-size:.82rem;margin-top:-6px">Linha cheia: pesagens reais. Tracejado: projeção até a idade de abate.</p>
   <h3>Resultado previsto por galpão</h3>
   <div class="tbl"><table class="zoo"><thead><tr><th>Galpão</th><th>Aves</th><th>Viab.</th><th>Peso</th><th>Conv.</th><th>IEP</th></tr></thead><tbody>
-  ${V.map(x=>`<tr><td>${esc(x.g.replace(/^galp[aã]o\s+/i,""))}<small>abate ${fd(x.abate)} · ${x.A}d</small></td><td>${nf(Math.round(x.vivA))}</td><td>${nf(x.viabA,1)}%</td><td>${nf(x.pesoA/1000,3)}</td><td>${nf(x.convA,3)}</td><td class="${x.iep>=430?"pos":x.iep<380?"neg":""}">${nf(x.iep)}</td></tr>`).join("")}
+  ${V.map(x=>`<tr><td>${esc(x.g.replace(/^galp[aã]o\s+/i,""))}<small>${x.real?"saiu":"abate"} ${fd(x.abate)} · ${x.A}d${x.real?" ✓":""}</small></td><td>${nf(Math.round(x.vivA))}</td><td>${nf(x.viabA,1)}%</td><td>${nf(x.pesoA/1000,3)}</td><td>${nf(x.convA,3)}</td><td class="${x.iep>=430?"pos":x.iep<380?"neg":""}">${nf(x.iep)}</td></tr>`).join("")}
   <tr class="tot"><td>Granja<small>${nf(IA,1)} dias</small></td><td>${nf(Math.round(AV))}</td><td>${nf(viab,1)}%</td><td>${nf(peso,3)}</td><td>${nf(ca,3)}</td><td>${nf(iepF)}</td></tr></tbody></table></div>
   ${ant?`<p class="sub" style="font-size:.85rem;margin-top:-6px">Lote anterior da granja: peso ${nf(ant.peso,3)} kg, conversão ${nf(ant.ca,3)}, viabilidade ${nf(ant.viab,1)}%, IEP ${nf(ant.iep)}.</p>`:""}
   <h3>Galpão a galpão</h3>
   ${V.map(x=>{const s2=st(x),o=ob(x);return `<div class="pv-g"><header><div><h3>${esc(x.g)}</h3><p>${esc(x.lin)} · ${nf(x.aloj)} alojadas em ${fd(x.alojD)} · abate ${fd(x.abate)} (${x.A} dias)${x.abateLanc&&x.fonte?` · ${x.fonte==="integradora"?"data da integradora":"previsão nossa"}`:""}</p></div><span class="pill ${s2[0]}">${s2[1]}</span></header>
-    <div class="pv-figs"><div><b>${nf(x.pesoA/1000,3)} kg</b><span>peso no abate</span></div><div><b>${nf(x.convA,3)}</b><span>conversão</span></div><div><b>${nf(x.viabA,1)}%</b><span>viabilidade</span></div><div><b>${nf(x.iep)}</b><span>IEP</span></div>
+    <div class="pv-figs"><div><b>${nf(x.pesoA/1000,3)} kg</b><span>${x.real==="integradora"?"peso da integradora":x.real==="saída"?"peso na saída (nosso)":"peso no abate"}</span></div><div><b>${nf(x.convA,3)}</b><span>conversão</span></div><div><b>${nf(x.viabA,1)}%</b><span>viabilidade</span></div><div><b>${nf(x.iep)}</b><span>IEP</span></div>
     <div><b>${nf(Math.round(x.vivA))}</b><span>aves no abate</span></div><div><b>${nf(x.kg/1000,1)} t</b><span>kg vivo</span></div><div><b>${nf(x.gmd,1)} g</b><span>ganho por dia</span></div><div><b>${nf(x.mortDia)}/dia</b><span>mortes última semana</span></div></div>
     ${x.h&&x.h.conv?`<p class="pv-cmp">Vs. lote anterior: peso ${dv(x.pesoA/1000,x.h.peso,3)} kg · conversão ${dv(x.convA,x.h.conv,3,true)} · viab. ${dv(x.viabA,x.h.viab,1)} pts · IEP ${dv(x.iep,x.h.iep||0,0)}</p>`:""}
     <p class="pv-ob ${o[0]}">${o[1]}</p></div>`}).join("")}
@@ -1256,7 +1259,7 @@ function renderZoo(){renderPrev();
     tot={idade,peso,viab,ca,gmd,iep:viab*(peso/1000)/(idade*ca)*100,viv:sv,sk}}
   const cIep=v=>v==null?"":v>=400?"pos":v<330?"neg":"";
   const linha=x=>x.sem?`<tr><td>${esc(x.g)}<small>${x.idade} dias</small></td><td>${nf(x.viab,1)}%</td><td colspan="4" style="color:var(--muted)">sem pesagem lançada</td></tr>`:
-    `<tr><td>${esc(x.g)}<small>${x.base==="integradora"?"integradora":"pesagem"} ${x.idade}d</small></td><td>${nf(x.viab,1)}%</td><td>${nf(x.peso/1000,3)}</td><td>${nf(x.gmd,1)}</td><td>${x.ca?nf(x.ca,3):"–"}</td><td class="${cIep(x.iep)}">${x.iep?nf(x.iep):"–"}</td></tr>`;
+    `<tr><td>${esc(x.g)}<small>${x.base==="pesagem"?"pesagem":x.base} ${x.idade}d</small></td><td>${nf(x.viab,1)}%</td><td>${nf(x.peso/1000,3)}</td><td>${nf(x.gmd,1)}</td><td>${x.ca?nf(x.ca,3):"–"}</td><td class="${cIep(x.iep)}">${x.iep?nf(x.iep):"–"}</td></tr>`;
   box.innerHTML=`<div class="tbl"><table class="zoo"><thead><tr><th>Galpão</th><th>Viab.</th><th>Peso (kg)</th><th>GMD (g)</th><th>Conv.</th><th>IEP</th></tr></thead><tbody>
     ${z.map(linha).join("")}
     ${tot?`<tr class="tot"><td>Fazenda<small>média ${nf(tot.idade,1)}d</small></td><td>${nf(tot.viab,1)}%</td><td>${nf(tot.peso/1000,3)}</td><td>${nf(tot.gmd,1)}</td><td>${nf(tot.ca,3)}</td><td class="${cIep(tot.iep)}">${nf(tot.iep)}</td></tr>`:""}
@@ -1360,8 +1363,9 @@ function renderFimLote(){
   h+=passo(!!ct,"Corte da ração",ct?`Cortada em ${fmtDM(ct.ts)}${ct.volta?`, voltou em ${fmtDM(ct.volta)}`:""}.`:"Registre quando a ração for cortada para o abate.",ct?"":`<button class="sbtn" type="button" data-fim="corte">Registrar</button>`);
   if(saidaEdit&&!bloqueado){h+=`<form id="saidaForm" style="margin:10px 0"><p class="sub" style="margin:0">A partir da saída, a idade, o peso estimado e o consumo param de contar.</p>
       <div class="two"><label>Data da saída<input id="saData" type="date" required value="${sa?sa.data:isoD(new Date())}" max="${isoD(new Date())}"></label><label>Aves carregadas<small>Opcional</small><input id="saAves" type="number" inputmode="numeric" min="1" value="${sa&&sa.aves?sa.aves:""}"></label></div>
+      <label>Peso médio na saída (kg)<small>Opcional: o peso que deu no carregamento. Depois, o peso da integradora vai no Fechamento.</small><input id="saPeso" type="text" inputmode="decimal" placeholder="ex.: 3,150" value="${sa&&sa.peso?String(sa.peso).replace(".",","):""}"></label>
       <div class="cfg-actions"><button class="btn" type="submit">Salvar saída</button><button class="btn ghost" type="button" data-fim="cancel">Cancelar</button></div></form>`}
-  else h+=passo(!!sa,"Saída das aves",sa?`Carregadas em ${fmtData(sa.data)}, com ${idadeSaida(L)} dias${sa.aves?`, ${nf(sa.aves)} aves`:""}. O lote parou de contar nesse dia.`:"Quando o caminhão levar as aves, registre aqui: o lote para de contar dias.",
+  else h+=passo(!!sa,"Saída das aves",sa?`Carregadas em ${fmtData(sa.data)}, com ${idadeSaida(L)} dias${sa.aves?`, ${nf(sa.aves)} aves`:""}${sa.peso?`, peso médio <b>${nf(sa.peso,3)} kg</b>`:""}. O lote parou de contar nesse dia.${sa.peso?"":" Toque em Alterar para lançar o peso que deu."}`:"Quando o caminhão levar as aves, registre aqui: o lote para de contar dias.",
     sa?`<button class="sbtn" type="button" data-fim="saida">Alterar</button>`:`<button class="sbtn" type="button" data-fim="saida">Registrar</button>`);
   h+=passo(!!fi,"Fechamento da integradora",fi?`Lançado: peso ${nf(fi.peso,3)} kg${fi.aves?`, ${nf(fi.aves)} aves`:""}. Veja a comparação no Relatório.`:"Quando chegar o fechamento, lance os números para o app comparar com os seus.",`<button class="sbtn" type="button" data-fim="fech">${fi?"Ver":"Lançar"}</button>`);
   h+=passo(false,"Encerrar o lote","Guarda tudo em Lotes anteriores e começa um lote novo, limpo.",`<button class="sbtn" type="button" data-fim="enc">Encerrar</button>`);
@@ -1379,11 +1383,12 @@ $("fimLote").addEventListener("click",e=>{
 $("fimLote").addEventListener("submit",e=>{
   if(e.target.id!=="saidaForm")return;e.preventDefault();if(bloqueado){toast(msgBloq());return}
   const dt=$("saData").value,av=+$("saAves").value||null;if(!dt)return;
+  let pk=parseDec($("saPeso").value);if(pk!=null&&pk>50)pk/=1000;if(pk!=null&&!(pk>=0.3&&pk<=6)){toast("Confira o peso médio em kg, por exemplo 3,150.");return}
   const id=Math.round((parseD(dt)-L.alojamento)/864e5);
   if(id<S.idade){toast(`Já há dias lançados até o dia ${S.idade}. A saída precisa ser no dia ${S.idade} ou depois.`);return}
   if(id<1){toast("A data precisa ser depois do alojamento.");return}
   if(av&&av>L.alojadas){toast("As aves carregadas não podem passar das alojadas.");return}
-  L.saida={data:dt,aves:av,por:quem()};saidaEdit=false;renderAll();toast(`Saída registrada: o lote parou nos ${id} dias.`);
+  L.saida={data:dt,aves:av,peso:pk||null,por:quem()};saidaEdit=false;renderAll();toast(pk?`Saída registrada: ${id} dias, peso médio ${nf(pk,3)} kg.`:`Saída registrada: o lote parou nos ${id} dias.`);
 });
 
 /* ----- fechamento da integradora ----- */
@@ -1396,7 +1401,8 @@ function fechComparacao(g,f){
   const R=[],faltam=Math.max(0,(idadeSaida(L2)||S2.idade)-S2.idade);
   const add=(nome,iv,av,fmt,lim,dica)=>{if(iv==null||iv===""||av==null)return;const d=+iv-av;R.push({nome,iv:fmt(+iv),av:fmt(av),d,ds:(d>0?"+":d<0?"−":"")+fmt(Math.abs(d)),dif:Math.abs(d)>lim,dica})};
   const n0=v=>nf(Math.round(v)),n3=v=>nf(v,3);
-  add("Aves carregadas",f.aves,viv,n0,Math.max(30,L2.alojadas*0.001),`No app ficam ${n0(viv)} aves vivas (alojadas − mortas − eliminadas lançadas).${faltam?` Faltam lançar ${faltam} ${faltam===1?"dia":"dias"} de mortalidade.`:""} Diferença costuma ser mortalidade não lançada, erro na contagem do alojamento ou do carregamento.`);
+  if(L2.saida&&L2.saida.peso)add("Peso médio (kg)",f.peso,+L2.saida.peso,n3,0.03,`O peso que vocês lançaram na saída foi ${n3(+L2.saida.peso)} kg. Diferença grande pode vir de jejum, balança ou amostra da pesagem.`);
+  add("Aves carregadas",f.aves,viv,n0,Math.max(30,L2.alojadas*0.001),`No app ficam ${n0(viv)} aves vivas (alojadas − mortas − eliminadas lançadas).${faltam?` ${faltam===1?"Falta":"Faltam"} lançar ${faltam} ${faltam===1?"dia":"dias"} de mortalidade.`:""} Diferença costuma ser mortalidade não lançada, erro na contagem do alojamento ou do carregamento.`);
   add("Mortalidade total",f.mort,perd,n0,30,`O app soma ${n0(sm(S2.mort))} mortas e ${n0(sm(S2.elim))} eliminadas.${faltam?` Faltam ${faltam} ${faltam===1?"dia":"dias"} para lançar.`:""} Confira dias sem lançamento ou digitados errado em Lançar dia.`);
   add("Ração enviada",f.enviada,rec,n0,100,`A soma dos tickets no app é ${n0(rec)} kg. ${f.enviada>rec?"A integradora mandou mais: pode faltar ticket lançado ou carga digitada com menos kg.":"O app tem mais: confira ticket repetido ou digitado com kg a mais."}`);
   add("Sobra recolhida",f.sobra,silo,n0,300,`O app estimou ${n0(silo)} kg no silo. Diferença grande indica estoque sem ajuste recente ou consumo diferente do estimado.`);
@@ -2259,7 +2265,7 @@ $("encOpen").addEventListener("click",()=>{
   const g=GALPOES[cfgIdx];
   $("eData").value=isoDate(new Date());$("eAves").value=g.L.alojadas-g.S.mort.reduce((a,b)=>a+b,0)-(g.S.elim||[]).reduce((a,b)=>a+b,0);
   $("ePeso").value=g.L.pesoInteg&&g.L.pesoInteg.kg?g.L.pesoInteg.kg:"";if(g.L.pesoInteg&&g.L.pesoInteg.aves)$("eAves").value=g.L.pesoInteg.aves;if(g.L.pesoInteg&&g.L.pesoInteg.data)$("eData").value=g.L.pesoInteg.data;$("eSobra").value=Math.max(0,Math.round(estoqueAgoraDe(g).kg/10)*10);$("eValor").value="";
-  {const f=g.L.fechInteg,sa=g.L.saida;if(sa&&sa.data){$("eData").value=sa.data;if(sa.aves)$("eAves").value=sa.aves}
+  {const f=g.L.fechInteg,sa=g.L.saida;if(sa&&sa.data){$("eData").value=sa.data;if(sa.aves)$("eAves").value=sa.aves;if(sa.peso&&!$("ePeso").value)$("ePeso").value=sa.peso}
    if(f){if(f.data)$("eData").value=f.data;if(f.aves)$("eAves").value=f.aves;if(f.peso)$("ePeso").value=f.peso;if(f.sobra!=null)$("eSobra").value=f.sobra;if(f.valor!=null)$("eValor").value=f.valor}}
   $("encForm").hidden=false;$("encOpen").hidden=true;encCama();if(GALPOES[cfgIdx]&&GALPOES[cfgIdx].L.abatePrev&&!$("eData").value)$("eData").value=GALPOES[cfgIdx].L.abatePrev;$("ePeso").focus();
 });
